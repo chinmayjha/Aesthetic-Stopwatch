@@ -1,9 +1,9 @@
 /**
- * Cadence — Offline-First Service Worker (v2.0.0)
+ * Cadence — Offline-First Service Worker (v2.0.1)
  * Placed at root (/) for full-origin PWA scope.
  */
 
-const CACHE_VERSION = "v2.0.0";
+const CACHE_VERSION = "v2.0.1";
 const APP_CACHE = `cadence-app-${CACHE_VERSION}`;
 const FONT_CACHE = `cadence-fonts-${CACHE_VERSION}`;
 
@@ -27,7 +27,7 @@ self.addEventListener("install", (event) => {
   );
 });
 
-// Activate: purge outdated caches (including legacy aesthetic-stopwatch-* caches)
+// Activate: purge outdated caches (including v2.0.0 and legacy caches)
 self.addEventListener("activate", (event) => {
   const validCaches = new Set([APP_CACHE, FONT_CACHE]);
   event.waitUntil(
@@ -72,7 +72,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Ignore all other cross-origin requests (e.g. external profile images)
+  // Ignore all other cross-origin requests
   if (url.origin !== self.location.origin) return;
 
   // 2. HTML navigation requests: network-first with offline fallback to cached shell
