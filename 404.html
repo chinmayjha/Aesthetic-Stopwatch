@@ -1,375 +1,472 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="obsidian">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>404 — Page Not Found | Cadence</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>404 — Page Not Found | Cadence</title>
 
-  <meta name="description" content="The page you requested could not be found on Cadence.">
-  <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" id="themeColorMeta" content="#0b0c0e">
-  <meta name="color-scheme" content="dark light">
+    <meta
+      name="description"
+      content="The page you requested could not be found on Cadence."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" id="themeColorMeta" content="#0b0c0e" />
+    <meta name="color-scheme" content="dark light" />
 
-  <!-- Root-relative paths so icons work even on nested broken URLs -->
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
-  <link rel="canonical" href="https://cadence.chinmayjha.tech/">
+    <!-- Root-relative paths so icons work even on nested broken URLs -->
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+    <link rel="canonical" href="https://cadence.chinmayjha.tech/" />
 
-  <!-- Match user's saved Cadence theme & accent before first paint -->
-  <script>
-    (function () {
-      try {
-        var raw = localStorage.getItem("cadence_settings_v2");
-        if (!raw) return;
-        var s = JSON.parse(raw);
-        var root = document.documentElement;
-        if (s.theme && ["obsidian", "paper", "oled", "atmosphere"].indexOf(s.theme) !== -1) {
-          root.setAttribute("data-theme", s.theme);
-          var meta = document.getElementById("themeColorMeta");
-          if (meta) {
-            meta.setAttribute("content", s.theme === "paper" ? "#f5f4f0" : s.theme === "oled" ? "#000000" : "#0b0c0e");
+    <!-- Match user's saved Cadence theme & accent before first paint -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("cadence_settings_v2");
+          if (!raw) return;
+          var s = JSON.parse(raw);
+          var root = document.documentElement;
+          if (
+            s.theme &&
+            ["obsidian", "paper", "oled", "atmosphere"].indexOf(s.theme) !== -1
+          ) {
+            root.setAttribute("data-theme", s.theme);
+            var meta = document.getElementById("themeColorMeta");
+            if (meta) {
+              meta.setAttribute(
+                "content",
+                s.theme === "paper"
+                  ? "#f5f4f0"
+                  : s.theme === "oled"
+                    ? "#000000"
+                    : "#0b0c0e",
+              );
+            }
           }
+          if (
+            typeof s.accent === "string" &&
+            /^#[0-9a-fA-F]{6}$/.test(s.accent)
+          ) {
+            root.style.setProperty("--accent", s.accent);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --font-sans:
+          "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        --font-mono:
+          "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --accent: #ff5500;
+        --bg: #0b0c0e;
+        --surface: #15181e;
+        --surface-hover: #20252f;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text-primary: #f4f5f7;
+        --text-secondary: #9ca3af;
+        --text-muted: #6b7280;
+      }
+
+      html[data-theme="paper"] {
+        --bg: #f5f4f0;
+        --surface: #ffffff;
+        --surface-hover: #f0eee8;
+        --border: rgba(17, 19, 23, 0.09);
+        --border-strong: rgba(17, 19, 23, 0.18);
+        --text-primary: #121316;
+        --text-secondary: #525866;
+        --text-muted: #7b8190;
+      }
+
+      html[data-theme="oled"] {
+        --bg: #000000;
+        --surface: #0c0d10;
+        --surface-hover: #181b21;
+        --border: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.19);
+        --text-primary: #ffffff;
+        --text-secondary: #a1a1aa;
+        --text-muted: #71717a;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--text-primary);
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: max(1.25rem, env(safe-area-inset-top)) 1.5rem
+          max(1.5rem, env(safe-area-inset-bottom));
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .topbar {
+        width: 100%;
+        max-width: 960px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand svg {
+        color: var(--accent);
+      }
+
+      .live-clock {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 9999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
+      .clock-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .card {
+        width: 100%;
+        max-width: 480px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        margin: 2rem 0;
+      }
+
+      .dial-badge {
+        position: relative;
+        width: 196px;
+        height: 196px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+      }
+
+      .dial-badge svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .code-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .code-num {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 2.75rem;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      .code-num span {
+        color: var(--accent);
+      }
+
+      h1 {
+        font-size: clamp(1.35rem, 4vw, 1.7rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+
+      .desc {
+        font-size: 0.94rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        max-width: 390px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        width: 100%;
+        margin-top: 0.35rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        height: 46px;
+        padding: 0 1.35rem;
+        border-radius: 9999px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition:
+          background-color 150ms ease,
+          border-color 150ms ease,
+          transform 150ms ease;
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(0.92);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background: var(--surface-hover);
+        border-color: var(--text-muted);
+      }
+
+      .quick-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.5rem;
+      }
+
+      .chip {
+        padding: 0.35rem 0.75rem;
+        border-radius: 9999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        transition:
+          color 150ms ease,
+          border-color 150ms ease;
+      }
+
+      .chip:hover {
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+      }
+
+      footer {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 480px) {
+        .actions {
+          flex-direction: column;
         }
-        if (typeof s.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(s.accent)) {
-          root.style.setProperty("--accent", s.accent);
+        .btn {
+          width: 100%;
+          max-width: 280px;
         }
-      } catch (e) {}
-    })();
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      --accent: #ff5500;
-      --bg: #0b0c0e;
-      --surface: #15181e;
-      --surface-hover: #20252f;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text-primary: #f4f5f7;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
-    }
-
-    html[data-theme="paper"] {
-      --bg: #f5f4f0;
-      --surface: #ffffff;
-      --surface-hover: #f0eee8;
-      --border: rgba(17, 19, 23, 0.09);
-      --border-strong: rgba(17, 19, 23, 0.18);
-      --text-primary: #121316;
-      --text-secondary: #525866;
-      --text-muted: #7b8190;
-    }
-
-    html[data-theme="oled"] {
-      --bg: #000000;
-      --surface: #0c0d10;
-      --surface-hover: #181b21;
-      --border: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(255, 255, 255, 0.19);
-      --text-primary: #ffffff;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg);
-      color: var(--text-primary);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: max(1.25rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .topbar {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .brand svg { color: var(--accent); }
-
-    .live-clock {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 9999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .clock-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .card {
-      width: 100%;
-      max-width: 480px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
-      margin: 2rem 0;
-    }
-
-    .dial-badge {
-      position: relative;
-      width: 196px;
-      height: 196px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.2rem;
-    }
-
-    .dial-badge svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .code-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .code-num {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 2.75rem;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-
-    .code-num span {
-      color: var(--accent);
-    }
-
-    h1 {
-      font-size: clamp(1.35rem, 4vw, 1.7rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-
-    .desc {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      max-width: 390px;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      width: 100%;
-      margin-top: 0.35rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      height: 46px;
-      padding: 0 1.35rem;
-      border-radius: 9999px;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
-    }
-
-    .btn:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover { filter: brightness(0.92); }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--text-muted);
-    }
-
-    .quick-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.5rem;
-    }
-
-    .chip {
-      padding: 0.35rem 0.75rem;
-      border-radius: 9999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: color 150ms ease, border-color 150ms ease;
-    }
-
-    .chip:hover {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    footer {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 480px) {
-      .actions { flex-direction: column; }
-      .btn { width: 100%; max-width: 280px; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <a href="/" class="brand" aria-label="Cadence Home">
-      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M23.5 6.8A12 12 0 1 0 27.6 18.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M16 16L22.5 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
-        <circle cx="26.2" cy="10.2" r="1.8" fill="currentColor" opacity="0.55"/>
-      </svg>
-      <span>Cadence</span>
-    </a>
-    <div class="live-clock" aria-label="Current local time">
-      <span class="clock-dot" aria-hidden="true"></span>
-      <span id="localClock">--:--:--</span>
-    </div>
-  </header>
-
-  <main class="card">
-    <div class="dial-badge">
-      <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <circle cx="100" cy="100" r="90" stroke="var(--border)" stroke-width="2"/>
-        <circle cx="100" cy="100" r="90" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="140 426" transform="rotate(-90 100 100)"/>
-        <circle cx="100" cy="10" r="3.5" fill="var(--accent)"/>
-      </svg>
-      <span class="code-label">Out of Sync</span>
-      <div class="code-num">04<span>:</span>04</div>
-    </div>
-
-    <h1>This route doesn’t exist.</h1>
-    <p class="desc">
-      The link may have moved or been mistyped. Jump back into Cadence to start a stopwatch, countdown, or Pomodoro session.
-    </p>
-
-    <div class="actions">
-      <a href="/" class="btn btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="13" r="8"/>
-          <path d="M12 9v4l2.5 2.5"/>
-          <path d="M10 2h4"/>
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" class="brand" aria-label="Cadence Home">
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M23.5 6.8A12 12 0 1 0 27.6 18.8"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M16 16L22.5 9.5"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+          <circle
+            cx="26.2"
+            cy="10.2"
+            r="1.8"
+            fill="currentColor"
+            opacity="0.55"
+          />
         </svg>
-        <span>Open Cadence</span>
+        <span>Cadence</span>
       </a>
-      <button type="button" id="goBackBtn" class="btn btn-secondary">Go Back</button>
-    </div>
+      <div class="live-clock" aria-label="Current local time">
+        <span class="clock-dot" aria-hidden="true"></span>
+        <span id="localClock">--:--:--</span>
+      </div>
+    </header>
 
-    <div class="quick-links" aria-label="Jump directly to a mode">
-      <a href="/#stopwatch" class="chip">Stopwatch</a>
-      <a href="/#timer" class="chip">Timer</a>
-      <a href="/#pomodoro" class="chip">Pomodoro</a>
-    </div>
-  </main>
+    <main class="card">
+      <div class="dial-badge">
+        <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle
+            cx="100"
+            cy="100"
+            r="90"
+            stroke="var(--border)"
+            stroke-width="2"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="90"
+            stroke="var(--accent)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-dasharray="140 426"
+            transform="rotate(-90 100 100)"
+          />
+          <circle cx="100" cy="10" r="3.5" fill="var(--accent)" />
+        </svg>
+        <span class="code-label">Out of Sync</span>
+        <div class="code-num">04<span>:</span>04</div>
+      </div>
 
-  <footer>cadence.chinmayjha.tech</footer>
+      <h1>This route doesn’t exist.</h1>
+      <p class="desc">
+        The link may have moved or been mistyped. Jump back into Cadence to
+        start a stopwatch, countdown, or Pomodoro session.
+      </p>
 
-  <script>
-    (function () {
-      var clockEl = document.getElementById("localClock");
-      function tick() {
-        var now = new Date();
-        var h = String(now.getHours()).padStart(2, "0");
-        var m = String(now.getMinutes()).padStart(2, "0");
-        var s = String(now.getSeconds()).padStart(2, "0");
-        if (clockEl) clockEl.textContent = h + ":" + m + ":" + s;
-      }
-      tick();
-      setInterval(tick, 1000);
+      <div class="actions">
+        <a href="/" class="btn btn-primary">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2.5 2.5" />
+            <path d="M10 2h4" />
+          </svg>
+          <span>Open Cadence</span>
+        </a>
+        <button type="button" id="goBackBtn" class="btn btn-secondary">
+          Go Back
+        </button>
+      </div>
 
-      var backBtn = document.getElementById("goBackBtn");
-      if (backBtn) {
-        backBtn.addEventListener("click", function () {
-          if (window.history.length > 1) {
-            window.history.back();
-          } else {
-            window.location.href = "/";
-          }
-        });
-      }
-    })();
-  </script>
-</body>
+      <div class="quick-links" aria-label="Jump directly to a mode">
+        <a href="/#stopwatch" class="chip">Stopwatch</a>
+        <a href="/#timer" class="chip">Timer</a>
+        <a href="/#pomodoro" class="chip">Pomodoro</a>
+      </div>
+    </main>
+
+    <footer>cadence.chinmayjha.tech</footer>
+
+    <script>
+      (function () {
+        var clockEl = document.getElementById("localClock");
+        function tick() {
+          var now = new Date();
+          var h = String(now.getHours()).padStart(2, "0");
+          var m = String(now.getMinutes()).padStart(2, "0");
+          var s = String(now.getSeconds()).padStart(2, "0");
+          if (clockEl) clockEl.textContent = h + ":" + m + ":" + s;
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        var backBtn = document.getElementById("goBackBtn");
+        if (backBtn) {
+          backBtn.addEventListener("click", function () {
+            if (window.history.length > 1) {
+              window.history.back();
+            } else {
+              window.location.href = "/";
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>

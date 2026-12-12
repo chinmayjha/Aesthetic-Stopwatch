@@ -8,8 +8,11 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Typography */
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Default Accent: Signal Orange (Braun / Horology inspired) */
   --accent: #ff5500;
@@ -171,7 +174,8 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--t-base) var(--ease-out),
+  transition:
+    background-color var(--t-base) var(--ease-out),
     color var(--t-base) var(--ease-out);
 }
 
@@ -273,7 +277,11 @@ html[data-theme="atmosphere"] .bg-layer {
   opacity: 1;
   background-image:
     radial-gradient(60% 50% at 18% 12%, var(--accent-soft), transparent 70%),
-    radial-gradient(55% 45% at 84% 86%, rgba(99, 102, 241, 0.14), transparent 72%),
+    radial-gradient(
+      55% 45% at 84% 86%,
+      rgba(99, 102, 241, 0.14),
+      transparent 72%
+    ),
     linear-gradient(160deg, #0b1019 0%, #070a10 100%);
 }
 
@@ -292,10 +300,22 @@ html[data-theme="atmosphere"][data-wallpaper="true"] .bg-layer::after {
 }
 
 /* Selective, lightweight blur only when a wallpaper is active */
-html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="true"]) .mode-switcher,
-html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="true"]) .laps-panel,
-html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="true"]) .drawer,
-html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="true"]) .modal {
+html[data-theme="atmosphere"][data-wallpaper="true"]:not(
+    [data-reduced-effects="true"]
+  )
+  .mode-switcher,
+html[data-theme="atmosphere"][data-wallpaper="true"]:not(
+    [data-reduced-effects="true"]
+  )
+  .laps-panel,
+html[data-theme="atmosphere"][data-wallpaper="true"]:not(
+    [data-reduced-effects="true"]
+  )
+  .drawer,
+html[data-theme="atmosphere"][data-wallpaper="true"]:not(
+    [data-reduced-effects="true"]
+  )
+  .modal {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -361,7 +381,9 @@ html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="
   color: var(--accent);
   font-size: 0.75rem;
   font-weight: 600;
-  transition: background-color var(--t-fast) ease, transform var(--t-fast) ease;
+  transition:
+    background-color var(--t-fast) ease,
+    transform var(--t-fast) ease;
 }
 
 .install-pill:hover {
@@ -392,7 +414,9 @@ html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
+  transition:
+    color var(--t-fast) ease,
+    background-color var(--t-fast) ease;
   white-space: nowrap;
 }
 
@@ -403,12 +427,16 @@ html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="
 .mode-tab[aria-selected="true"] {
   background: var(--surface-elevated);
   color: var(--text-primary);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), inset 0 0 0 1px var(--border-strong);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px var(--border-strong);
 }
 
 html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   background: var(--bg);
-  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.08), inset 0 0 0 1px var(--border-strong);
+  box-shadow:
+    0 1px 2px rgba(18, 19, 22, 0.08),
+    inset 0 0 0 1px var(--border-strong);
 }
 
 .mode-tab-dot {
@@ -418,7 +446,9 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   background: var(--accent);
   opacity: 0;
   transform: scale(0.5);
-  transition: opacity var(--t-fast) ease, transform var(--t-fast) ease;
+  transition:
+    opacity var(--t-fast) ease,
+    transform var(--t-fast) ease;
 }
 
 .mode-tab.is-active-timer .mode-tab-dot {
@@ -445,7 +475,8 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--t-fast) ease,
+  transition:
+    background-color var(--t-fast) ease,
     border-color var(--t-fast) ease,
     color var(--t-fast) ease,
     transform var(--t-fast) ease;
@@ -497,7 +528,9 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
     pointer-events: none;
     opacity: 0;
     box-shadow: var(--shadow-sm);
-    transition: opacity var(--t-fast) ease, transform var(--t-fast) ease;
+    transition:
+      opacity var(--t-fast) ease,
+      transform var(--t-fast) ease;
     z-index: 60;
   }
 
@@ -562,7 +595,8 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   color: var(--text-secondary);
   font-size: 0.8rem;
   font-weight: 600;
-  transition: background-color var(--t-fast) ease,
+  transition:
+    background-color var(--t-fast) ease,
     border-color var(--t-fast) ease,
     color var(--t-fast) ease,
     transform var(--t-fast) ease;
@@ -597,7 +631,9 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   height: 7px;
   border-radius: 50%;
   background: var(--border-strong);
-  transition: background-color var(--t-base) ease, transform var(--t-base) ease;
+  transition:
+    background-color var(--t-base) ease,
+    transform var(--t-base) ease;
 }
 
 .pomo-dot.is-done {
@@ -628,7 +664,8 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: width var(--t-slow) var(--ease-out),
+  transition:
+    width var(--t-slow) var(--ease-out),
     height var(--t-slow) var(--ease-out);
 }
 
@@ -639,7 +676,8 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  transition: opacity var(--t-base) var(--ease-out),
+  transition:
+    opacity var(--t-base) var(--ease-out),
     transform var(--t-slow) var(--ease-out);
 }
 
@@ -745,7 +783,9 @@ html[data-state="finished"] .status-dot {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  transition: font-size var(--t-base) var(--ease-out), color var(--t-fast) ease;
+  transition:
+    font-size var(--t-base) var(--ease-out),
+    color var(--t-fast) ease;
 }
 
 .time-display.has-hours {
@@ -778,7 +818,9 @@ html[data-state="finished"] .time-display {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  transition: color var(--t-fast) ease, border-color var(--t-fast) ease;
+  transition:
+    color var(--t-fast) ease,
+    border-color var(--t-fast) ease;
 }
 
 .precision-toggle:hover {
@@ -815,7 +857,9 @@ html[data-state="finished"] .time-display {
   color: var(--text-primary);
   appearance: textfield;
   -moz-appearance: textfield;
-  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
+  transition:
+    border-color var(--t-fast) ease,
+    background-color var(--t-fast) ease;
 }
 
 .timer-input::-webkit-inner-spin-button,
@@ -877,7 +921,8 @@ html[data-state="finished"] .time-display {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: background-color var(--t-fast) ease,
+  transition:
+    background-color var(--t-fast) ease,
     border-color var(--t-fast) ease,
     color var(--t-fast) ease;
 }
@@ -950,7 +995,8 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.94rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition: background-color var(--t-fast) ease,
+  transition:
+    background-color var(--t-fast) ease,
     border-color var(--t-fast) ease,
     color var(--t-fast) ease,
     transform var(--t-fast) ease;
@@ -1016,7 +1062,8 @@ html[data-view="minimal"] .intention-input {
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: opacity var(--t-base) var(--ease-out),
+  transition:
+    opacity var(--t-base) var(--ease-out),
     transform var(--t-base) var(--ease-out);
 }
 
@@ -1129,7 +1176,9 @@ html[data-view="minimal"] .intention-input {
   background: var(--bg-subtle);
   color: var(--text-primary);
   font-size: 0.84rem;
-  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
+  transition:
+    border-color var(--t-fast) ease,
+    background-color var(--t-fast) ease;
 }
 
 .laps-search-input::placeholder {
@@ -1321,7 +1370,9 @@ html[data-view="minimal"] .intention-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+  transition:
+    background-color var(--t-fast) ease,
+    color var(--t-fast) ease;
 }
 
 .lap-copy-btn:hover {
@@ -1360,7 +1411,9 @@ html[data-view="minimal"] .intention-input {
   cursor: pointer;
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-pill);
-  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
+  transition:
+    color var(--t-fast) ease,
+    background-color var(--t-fast) ease;
 }
 
 .focus-cue:hover {
@@ -1385,7 +1438,9 @@ html[data-view="minimal"] .intention-input {
   padding: 0.25rem 0.45rem;
   border-radius: 6px;
   color: var(--text-muted);
-  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
+  transition:
+    color var(--t-fast) ease,
+    background-color var(--t-fast) ease;
 }
 
 .footer-link:hover {
@@ -1442,14 +1497,17 @@ html[data-view="minimal"] .intention-input {
   flex-direction: column;
   transform: translateX(100%);
   visibility: hidden;
-  transition: transform var(--t-slow) var(--ease-out),
+  transition:
+    transform var(--t-slow) var(--ease-out),
     visibility 0s linear var(--t-slow);
 }
 
 .drawer.is-open {
   transform: translateX(0);
   visibility: visible;
-  transition: transform var(--t-slow) var(--ease-out), visibility 0s linear 0s;
+  transition:
+    transform var(--t-slow) var(--ease-out),
+    visibility 0s linear 0s;
 }
 
 .drawer-header,
@@ -1524,7 +1582,8 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition: border-color var(--t-fast) ease,
+  transition:
+    border-color var(--t-fast) ease,
     background-color var(--t-fast) ease,
     color var(--t-fast) ease;
 }
@@ -1548,9 +1607,15 @@ html[data-view="minimal"] .intention-input {
   flex-shrink: 0;
 }
 
-.theme-swatch--obsidian { background: #14161b; }
-.theme-swatch--paper { background: #f5f4f0; }
-.theme-swatch--oled { background: #000000; }
+.theme-swatch--obsidian {
+  background: #14161b;
+}
+.theme-swatch--paper {
+  background: #f5f4f0;
+}
+.theme-swatch--oled {
+  background: #000000;
+}
 .theme-swatch--atmosphere {
   background: linear-gradient(135deg, #1b2845 0%, #3b1d5e 100%);
 }
@@ -1577,7 +1642,9 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color var(--t-fast) ease, color var(--t-fast) ease;
+  transition:
+    border-color var(--t-fast) ease,
+    color var(--t-fast) ease;
 }
 
 .upload-btn:hover {
@@ -1599,7 +1666,9 @@ html[data-view="minimal"] .intention-input {
   border-radius: 50%;
   border: 2px solid transparent;
   background: var(--swatch-color);
-  transition: transform var(--t-fast) ease, box-shadow var(--t-fast) ease;
+  transition:
+    transform var(--t-fast) ease,
+    box-shadow var(--t-fast) ease;
 }
 
 .color-swatch:hover {
@@ -1607,7 +1676,9 @@ html[data-view="minimal"] .intention-input {
 }
 
 .color-swatch.is-active {
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--swatch-color);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--swatch-color);
 }
 
 .color-custom-wrap {
@@ -1620,7 +1691,14 @@ html[data-view="minimal"] .intention-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: conic-gradient(#ff5500, #eab308, #22c55e, #3b82f6, #a855f7, #ff5500);
+  background: conic-gradient(
+    #ff5500,
+    #eab308,
+    #22c55e,
+    #3b82f6,
+    #a855f7,
+    #ff5500
+  );
 }
 
 .color-custom-input {
@@ -1649,7 +1727,9 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+  transition:
+    background-color var(--t-fast) ease,
+    color var(--t-fast) ease;
 }
 
 .segment-btn.is-active {
@@ -1877,7 +1957,8 @@ html[data-view="minimal"] .intention-input {
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -48%) scale(0.97);
-  transition: opacity var(--t-base) var(--ease-out),
+  transition:
+    opacity var(--t-base) var(--ease-out),
     transform var(--t-base) var(--ease-out),
     visibility 0s linear var(--t-base);
 }
@@ -1886,7 +1967,8 @@ html[data-view="minimal"] .intention-input {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, -50%) scale(1);
-  transition: opacity var(--t-base) var(--ease-out),
+  transition:
+    opacity var(--t-base) var(--ease-out),
     transform var(--t-base) var(--ease-out),
     visibility 0s linear 0s;
 }
@@ -1976,7 +2058,8 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition: border-color var(--t-fast) ease,
+  transition:
+    border-color var(--t-fast) ease,
     background-color var(--t-fast) ease,
     color var(--t-fast) ease;
 }
@@ -2038,7 +2121,9 @@ html[data-view="minimal"] .intention-input {
   background: var(--bg-subtle);
   font-size: 0.85rem;
   font-weight: 600;
-  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
+  transition:
+    border-color var(--t-fast) ease,
+    background-color var(--t-fast) ease;
 }
 
 .about-link:hover {
@@ -2092,7 +2177,8 @@ html[data-view="minimal"] .intention-input {
   font-weight: 500;
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity var(--t-fast) var(--ease-out),
+  transition:
+    opacity var(--t-fast) var(--ease-out),
     transform var(--t-fast) var(--ease-out);
 }
 
@@ -2108,7 +2194,9 @@ html[data-view="minimal"] .intention-input {
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
-  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+  transition:
+    background-color var(--t-fast) ease,
+    color var(--t-fast) ease;
 }
 
 .toast-action:hover {

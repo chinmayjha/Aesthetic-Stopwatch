@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" fill="none">
+  <defs>
+    <clipPath id="bannerClip">
+      <rect width="1280" height="380" rx="20" />
+    </clipPath>
+    <radialGradient id="dialGlow" cx="79%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#ff5500" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="#ff5500" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="gridPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.028" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+    
+    <rect width="1280" height="380" fill="#0b0c0e" />
+    <rect width="1280" height="380" fill="url(#gridPattern)" />
+    <rect width="1280" height="380" fill="url(#dialGlow)" />
+
+    
+    <g transform="translate(72, 56)">
+      
+      <g>
+        <rect width="40" height="40" rx="10" fill="#15181e" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
+        <g transform="translate(4, 4)">
+          <path d="M23.5 6.8A12 12 0 1 0 27.6 18.8" stroke="#f4f5f7" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M16 16L22.5 9.5" stroke="#ff5500" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="16" cy="16" r="2.3" fill="#ff5500" />
+          <circle cx="26.2" cy="10.2" r="1.8" fill="#ff5500" />
+        </g>
+
+        <text x="54" y="28" fill="#f4f5f7" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.6">Cadence</text>
+
+        <rect x="172" y="8" width="52" height="24" rx="12" fill="#ff5500" fill-opacity="0.14" stroke="#ff5500" stroke-opacity="0.4" stroke-width="1" />
+        <text x="198" y="24" text-anchor="middle" fill="#ff5500" font-family="&#39;JetBrains Mono&#39;, &#39;SF Mono&#39;, ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">v2.0</text>
+      </g>
+
+      
+      <text x="0" y="122" fill="#f4f5f7" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.5">Precision timing, zero distraction<tspan fill="#ff5500">.</tspan></text>
+
+      
+      <text x="0" y="162" fill="#9ca3af" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="19" font-weight="400">Minimal Stopwatch, Countdown Timer &amp; Pomodoro Focus Clock</text>
+
+      
+      <g transform="translate(0, 204)">
+        <rect x="0" y="0" width="132" height="34" rx="17" fill="#15181e" stroke="#ff5500" stroke-opacity="0.45" stroke-width="1" />
+        <circle cx="18" cy="17" r="3.5" fill="#ff5500" />
+        <text x="30" y="22" fill="#f4f5f7" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, sans-serif" font-size="13.5" font-weight="600">Stopwatch</text>
+
+        <rect x="144" y="0" width="88" height="34" rx="17" fill="#15181e" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
+        <text x="188" y="22" text-anchor="middle" fill="#9ca3af" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, sans-serif" font-size="13.5" font-weight="600">Timer</text>
+
+        <rect x="244" y="0" width="118" height="34" rx="17" fill="#15181e" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
+        <text x="303" y="22" text-anchor="middle" fill="#9ca3af" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, sans-serif" font-size="13.5" font-weight="600">Pomodoro</text>
+
+        <rect x="374" y="0" width="124" height="34" rx="17" fill="#15181e" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
+        <text x="436" y="22" text-anchor="middle" fill="#9ca3af" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, sans-serif" font-size="13.5" font-weight="600">Offline PWA</text>
+
+        <rect x="510" y="0" width="132" height="34" rx="17" fill="#15181e" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
+        <text x="576" y="22" text-anchor="middle" fill="#9ca3af" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, sans-serif" font-size="13.5" font-weight="600">Zero Deps</text>
+      </g>
+
+      
+      <text x="0" y="274" fill="#6b7280" font-family="&#39;JetBrains Mono&#39;, &#39;SF Mono&#39;, ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="500">cadence.chinmayjha.tech</text>
+    </g>
+
+    
+    <g>
+      
+      <circle cx="1010" cy="190" r="154" fill="#111318" fill-opacity="0.65" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1" />
+
+      
+      <g stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.8" stroke-linecap="round">
+        <line x1="1010" y1="48" x2="1010" y2="57" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(30 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(60 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(90 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(120 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(150 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(180 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(210 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(240 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(270 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(300 1010 190)" />
+        <line x1="1010" y1="48" x2="1010" y2="57" transform="rotate(330 1010 190)" />
+      </g>
+
+      
+      <g stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2" stroke-linecap="round">
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(15 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(45 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(75 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(105 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(135 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(165 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(195 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(225 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(255 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(285 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(315 1010 190)" />
+        <line x1="1010" y1="51" x2="1010" y2="56" transform="rotate(345 1010 190)" />
+      </g>
+
+      
+      <circle cx="1010" cy="190" r="124" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2.5" />
+
+      
+      <circle cx="1010" cy="190" r="124" stroke="#ff5500" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="562.7 779.11" transform="rotate(-90 1010 190)" />
+
+      
+      <circle cx="887.9" cy="211.5" r="5.5" fill="#ff5500" />
+
+      
+      <circle cx="974" cy="146" r="3.2" fill="#ff5500" />
+      <text x="984" y="150" fill="#9ca3af" font-family="&#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2">RUNNING</text>
+
+      <text x="1010" y="201" text-anchor="middle" fill="#f4f5f7" font-family="&#39;JetBrains Mono&#39;, &#39;SF Mono&#39;, ui-monospace, Menlo, Consolas, monospace" font-size="42" font-weight="600" letter-spacing="-1.8">24:18<tspan fill="#6b7280" font-size="22" font-weight="500">.42</tspan></text>
+
+      <rect x="938" y="219" width="144" height="24" rx="12" fill="#0b0c0e" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" />
+      <text x="1010" y="235" text-anchor="middle" fill="#9ca3af" font-family="&#39;JetBrains Mono&#39;, &#39;SF Mono&#39;, ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="500">Lap 03 · 04:06.15</text>
+    </g>
+  </g>
+
+  
+  <rect x="0.75" y="0.75" width="1278.5" height="378.5" rx="19.25" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+</svg>

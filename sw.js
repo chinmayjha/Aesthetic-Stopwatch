@@ -23,7 +23,7 @@ self.addEventListener("install", (event) => {
     caches
       .open(APP_CACHE)
       .then((cache) => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -35,10 +35,10 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.map((key) => (validCaches.has(key) ? null : caches.delete(key)))
-        )
+          keys.map((key) => (validCaches.has(key) ? null : caches.delete(key))),
+        ),
       )
-      .then(() => self.clients.claim())
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -66,8 +66,8 @@ self.addEventListener("fetch", (event) => {
               return response;
             })
             .catch(() => cached || Response.error());
-        })
-      )
+        }),
+      ),
     );
     return;
   }
@@ -82,13 +82,17 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(APP_CACHE).then((cache) => cache.put("./index.html", copy));
+            caches
+              .open(APP_CACHE)
+              .then((cache) => cache.put("./index.html", copy));
           }
           return response;
         })
         .catch(() =>
-          caches.match("./index.html").then((cached) => cached || caches.match("./"))
-        )
+          caches
+            .match("./index.html")
+            .then((cached) => cached || caches.match("./")),
+        ),
     );
     return;
   }
@@ -107,7 +111,7 @@ self.addEventListener("fetch", (event) => {
           .catch(() => cached);
 
         return cached || networkFetch;
-      })
-    )
+      }),
+    ),
   );
 });
