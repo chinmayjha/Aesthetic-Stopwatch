@@ -1,442 +1,375 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
-    />
-    <title>404 - Page Not Found | Aesthetic Stopwatch</title>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>404 — Page Not Found | Cadence</title>
 
-    <!-- SEO Meta Tags -->
-    <meta
-      name="description"
-      content="Page not found - The page you're looking for doesn't exist on Aesthetic Stopwatch by Chinmay."
-    />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#66a6ff" />
+  <meta name="description" content="The page you requested could not be found on Cadence.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" id="themeColorMeta" content="#0b0c0e">
+  <meta name="color-scheme" content="dark light">
 
-    <!-- Favicons -->
-    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
-    <link rel="canonical" href="https://stopwatch.chinmayjha.tech/" />
+  <!-- Root-relative paths so icons work even on nested broken URLs -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
+  <link rel="canonical" href="https://cadence.chinmayjha.tech/">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      :root {
-        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        --glass-bg: rgba(255, 255, 255, 0.1);
-        --glass-border: rgba(255, 255, 255, 0.2);
-        --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-        --text-primary: #ffffff;
-        --text-secondary: rgba(255, 255, 255, 0.8);
-        --accent-color: #66a6ff;
-      }
-
-      html {
-        overflow-x: hidden;
-        scrollbar-gutter: stable;
-      }
-
-      body {
-        font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont,
-          "Segoe UI", Roboto, sans-serif;
-        background: var(--primary-gradient);
-        min-height: 100vh;
-        color: var(--text-primary);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        overflow-x: hidden;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: radial-gradient(
-            circle at 20% 80%,
-            rgba(120, 119, 198, 0.3) 0%,
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 80% 20%,
-            rgba(255, 119, 198, 0.3) 0%,
-            transparent 50%
-          );
-        pointer-events: none;
-        z-index: -1;
-      }
-
-      .error-container {
-        text-align: center;
-        max-width: 600px;
-        padding: 2rem;
-        backdrop-filter: blur(20px);
-        background: var(--glass-bg);
-        border-radius: 24px;
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--glass-shadow);
-        animation: fadeInUp 0.8s ease-out;
-      }
-
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
+  <!-- Match user's saved Cadence theme & accent before first paint -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("cadence_settings_v2");
+        if (!raw) return;
+        var s = JSON.parse(raw);
+        var root = document.documentElement;
+        if (s.theme && ["obsidian", "paper", "oled", "atmosphere"].indexOf(s.theme) !== -1) {
+          root.setAttribute("data-theme", s.theme);
+          var meta = document.getElementById("themeColorMeta");
+          if (meta) {
+            meta.setAttribute("content", s.theme === "paper" ? "#f5f4f0" : s.theme === "oled" ? "#000000" : "#0b0c0e");
+          }
         }
-        to {
-          opacity: 1;
-          transform: translateY(0);
+        if (typeof s.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(s.accent)) {
+          root.style.setProperty("--accent", s.accent);
         }
-      }
+      } catch (e) {}
+    })();
+  </script>
 
-      .error-number {
-        font-size: clamp(4rem, 12vw, 8rem);
-        font-weight: 700;
-        background: linear-gradient(135deg, #66a6ff, #f093fb);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        line-height: 1;
-        margin-bottom: 1rem;
-        text-shadow: 0 0 30px rgba(102, 166, 255, 0.3);
-      }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-      .error-title {
-        font-size: clamp(1.5rem, 4vw, 2.5rem);
-        font-weight: 600;
-        margin-bottom: 1rem;
-        color: var(--text-primary);
-      }
+  <style>
+    :root {
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --accent: #ff5500;
+      --bg: #0b0c0e;
+      --surface: #15181e;
+      --surface-hover: #20252f;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f4f5f7;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+    }
 
-      .error-description {
-        font-size: 1.1rem;
-        color: var(--text-secondary);
-        margin-bottom: 2rem;
-        line-height: 1.6;
-      }
+    html[data-theme="paper"] {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface-hover: #f0eee8;
+      --border: rgba(17, 19, 23, 0.09);
+      --border-strong: rgba(17, 19, 23, 0.18);
+      --text-primary: #121316;
+      --text-secondary: #525866;
+      --text-muted: #7b8190;
+    }
 
-      .action-buttons {
-        display: flex;
-        gap: 1rem;
-        justify-content: center;
-        flex-wrap: wrap;
-        margin-bottom: 2rem;
-      }
+    html[data-theme="oled"] {
+      --bg: #000000;
+      --surface: #0c0d10;
+      --surface-hover: #181b21;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.19);
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+    }
 
-      .btn {
-        padding: 1rem 2rem;
-        border-radius: 16px;
-        border: none;
-        font-family: inherit;
-        font-weight: 600;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        position: relative;
-        overflow: hidden;
-      }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-      .btn::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.2),
-          transparent
-        );
-        transition: left 0.5s;
-      }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(1.25rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
 
-      .btn:hover::before {
-        left: 100%;
-      }
+    a { color: inherit; text-decoration: none; }
 
-      .btn-primary {
-        background: linear-gradient(135deg, #66a6ff, #4285f4);
-        color: white;
-        box-shadow: 0 4px 16px rgba(102, 166, 255, 0.3);
-      }
+    .topbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(102, 166, 255, 0.4);
-      }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
 
-      .btn-secondary {
-        background: rgba(255, 255, 255, 0.1);
-        color: var(--text-primary);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(10px);
-      }
+    .brand svg { color: var(--accent); }
 
-      .btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.15);
-        transform: translateY(-2px);
-      }
+    .live-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
 
-      .floating-timer {
-        position: absolute;
-        top: 2rem;
-        left: 2rem;
-        backdrop-filter: blur(20px);
-        background: var(--glass-bg);
-        border-radius: 16px;
-        border: 1px solid var(--glass-border);
-        padding: 1rem 1.5rem;
-        font-weight: 600;
-        animation: float 3s ease-in-out infinite;
-      }
+    .clock-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
 
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
 
-      .background-elements {
-        position: fixed;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        z-index: -1;
-      }
+    .dial-badge {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+    }
 
-      .bg-circle {
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.05);
-        animation: drift 20s ease-in-out infinite;
-      }
+    .dial-badge svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
 
-      .bg-circle:nth-child(1) {
-        width: 200px;
-        height: 200px;
-        top: 10%;
-        left: 10%;
-        animation-delay: 0s;
-      }
+    .code-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
 
-      .bg-circle:nth-child(2) {
-        width: 150px;
-        height: 150px;
-        top: 60%;
-        right: 10%;
-        animation-delay: -7s;
-      }
+    .code-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 2.75rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
 
-      .bg-circle:nth-child(3) {
-        width: 100px;
-        height: 100px;
-        bottom: 20%;
-        left: 20%;
-        animation-delay: -14s;
-      }
+    .code-num span {
+      color: var(--accent);
+    }
 
-      @keyframes drift {
-        0%,
-        100% {
-          transform: translate(0, 0) rotate(0deg);
-        }
-        33% {
-          transform: translate(30px, -30px) rotate(120deg);
-        }
-        66% {
-          transform: translate(-20px, 20px) rotate(240deg);
-        }
-      }
+    h1 {
+      font-size: clamp(1.35rem, 4vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
 
-      @media (max-width: 600px) {
-        .error-container {
-          margin: 1rem;
-          padding: 1.5rem;
-        }
+    .desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 390px;
+    }
 
-        .action-buttons {
-          flex-direction: column;
-          align-items: center;
-        }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      width: 100%;
+      margin-top: 0.35rem;
+    }
 
-        .btn {
-          width: 100%;
-          max-width: 280px;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      height: 46px;
+      padding: 0 1.35rem;
+      border-radius: 9999px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
 
-        .floating-timer {
-          position: relative;
-          top: auto;
-          left: auto;
-          margin-bottom: 2rem;
-          align-self: center;
-        }
-      }
-    </style>
-  </head>
+    .btn:active { transform: scale(0.97); }
 
-  <body>
-    <div class="background-elements">
-      <div class="bg-circle"></div>
-      <div class="bg-circle"></div>
-      <div class="bg-circle"></div>
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { filter: brightness(0.92); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--text-muted);
+    }
+
+    .quick-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .chip {
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .chip:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    footer {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .actions { flex-direction: column; }
+      .btn { width: 100%; max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand" aria-label="Cadence Home">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M23.5 6.8A12 12 0 1 0 27.6 18.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M16 16L22.5 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+        <circle cx="26.2" cy="10.2" r="1.8" fill="currentColor" opacity="0.55"/>
+      </svg>
+      <span>Cadence</span>
+    </a>
+    <div class="live-clock" aria-label="Current local time">
+      <span class="clock-dot" aria-hidden="true"></span>
+      <span id="localClock">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="card">
+    <div class="dial-badge">
+      <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="90" stroke="var(--border)" stroke-width="2"/>
+        <circle cx="100" cy="100" r="90" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="140 426" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="10" r="3.5" fill="var(--accent)"/>
+      </svg>
+      <span class="code-label">Out of Sync</span>
+      <div class="code-num">04<span>:</span>04</div>
     </div>
 
-    <div class="floating-timer">⏱️ 00:04:04</div>
+    <h1>This route doesn’t exist.</h1>
+    <p class="desc">
+      The link may have moved or been mistyped. Jump back into Cadence to start a stopwatch, countdown, or Pomodoro session.
+    </p>
 
-    <main class="error-container">
-      <div class="error-number">404</div>
-      <h1 class="error-title">Page Not Found</h1>
-      <p class="error-description">
-        Oops! The page you're looking for seems to have vanished into the
-        digital void. Don't worry though, our beautiful stopwatch is still
-        ticking away perfectly!
-      </p>
+    <div class="actions">
+      <a href="/" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="13" r="8"/>
+          <path d="M12 9v4l2.5 2.5"/>
+          <path d="M10 2h4"/>
+        </svg>
+        <span>Open Cadence</span>
+      </a>
+      <button type="button" id="goBackBtn" class="btn btn-secondary">Go Back</button>
+    </div>
 
-      <div class="action-buttons">
-        <a href="/" class="btn btn-primary">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M9 22V12H15V22"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          Back to Stopwatch
-        </a>
-        <button class="btn btn-secondary" onclick="history.back()">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M19 12H5M12 19L5 12L12 5"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          Go Back
-        </button>
-      </div>
+    <div class="quick-links" aria-label="Jump directly to a mode">
+      <a href="/#stopwatch" class="chip">Stopwatch</a>
+      <a href="/#timer" class="chip">Timer</a>
+      <a href="/#pomodoro" class="chip">Pomodoro</a>
+    </div>
+  </main>
 
-      <p
-        style="
-          color: var(--text-secondary);
-          font-size: 0.9rem;
-          margin-top: 1rem;
-        "
-      >
-        Lost? Try our beautiful stopwatch at
-        <a href="/" style="color: var(--accent-color); text-decoration: none">
-          stopwatch.chinmayjha.tech
-        </a>
-      </p>
-    </main>
+  <footer>cadence.chinmayjha.tech</footer>
 
-    <script>
-      // Real-time clock display
-      const timer = document.querySelector(".floating-timer");
-
-      function updateRealTime() {
-        const now = new Date();
-        const hours = now.getHours().toString().padStart(2, "0");
-        const minutes = now.getMinutes().toString().padStart(2, "0");
-        const seconds = now.getSeconds().toString().padStart(2, "0");
-        timer.textContent = `⏰ ${hours}:${minutes}:${seconds}`;
+  <script>
+    (function () {
+      var clockEl = document.getElementById("localClock");
+      function tick() {
+        var now = new Date();
+        var h = String(now.getHours()).padStart(2, "0");
+        var m = String(now.getMinutes()).padStart(2, "0");
+        var s = String(now.getSeconds()).padStart(2, "0");
+        if (clockEl) clockEl.textContent = h + ":" + m + ":" + s;
       }
+      tick();
+      setInterval(tick, 1000);
 
-      // Update immediately and then every second
-      updateRealTime();
-      setInterval(updateRealTime, 1000);
-
-      // Add some interactive sparkle effect
-      document.addEventListener("mousemove", (e) => {
-        if (Math.random() > 0.95) {
-          createSparkle(e.clientX, e.clientY);
-        }
-      });
-
-      function createSparkle(x, y) {
-        const sparkle = document.createElement("div");
-        sparkle.style.cssText = `
-                position: fixed;
-                left: ${x}px;
-                top: ${y}px;
-                width: 4px;
-                height: 4px;
-                background: #66a6ff;
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 1000;
-                animation: sparkleAnim 1s ease-out forwards;
-            `;
-
-        const style = document.createElement("style");
-        style.textContent = `
-                @keyframes sparkleAnim {
-                    0% { opacity: 1; transform: scale(1) translateY(0); }
-                    100% { opacity: 0; transform: scale(0) translateY(-20px); }
-                }
-            `;
-        document.head.appendChild(style);
-        document.body.appendChild(sparkle);
-
-        setTimeout(() => {
-          document.body.removeChild(sparkle);
-          document.head.removeChild(style);
-        }, 1000);
+      var backBtn = document.getElementById("goBackBtn");
+      if (backBtn) {
+        backBtn.addEventListener("click", function () {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.href = "/";
+          }
+        });
       }
-    </script>
-  </body>
+    })();
+  </script>
+</body>
 </html>
