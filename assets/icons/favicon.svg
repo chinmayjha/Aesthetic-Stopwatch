@@ -1,18 +1,32 @@
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background circle with glassmorphic gradient -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#66a6ff;stop-opacity:0.8"/>
-      <stop offset="100%" style="stop-color:#4ecdc4;stop-opacity:0.9"/>
+    <radialGradient id="bgGlow" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#181c24" />
+      <stop offset="100%" stop-color="#0b0c0e" />
     </radialGradient>
   </defs>
+
   
-  <!-- Background -->
-  <circle cx="12" cy="12" r="11" fill="url(#bg)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
+  <rect x="6" y="6" width="500" height="500" rx="106" stroke="#ffffff" stroke-opacity="0.08" stroke-width="4" />
+
   
-  <!-- Timer Icon -->
-  <circle cx="12" cy="14" r="6.5" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M12 10v4l2 2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M9 3h6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M18.5 7.5 16.35 9.65" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#ffffff" stroke-opacity="0.18" stroke-width="8" stroke-linecap="round">
+    <line x1="256" y1="80" x2="256" y2="96" />
+    <line x1="256" y1="416" x2="256" y2="432" />
+    <line x1="80" y1="256" x2="96" y2="256" />
+  </g>
+
+  
+  <path d="M 339.7 148.8 A 136 136 0 1 0 388.0 288.9" stroke="#f4f5f7" stroke-width="30" stroke-linecap="round" />
+
+  
+  <line x1="256" y1="256" x2="328" y2="184" stroke="#ff5500" stroke-width="30" stroke-linecap="round" />
+
+  
+  <circle cx="256" cy="256" r="24" fill="#ff5500" />
+  <circle cx="256" cy="256" r="9" fill="#0b0c0e" />
+
+  
+  <circle cx="384" cy="210" r="18" fill="#ff5500" />
 </svg>
