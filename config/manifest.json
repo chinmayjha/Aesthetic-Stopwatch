@@ -1,53 +1,70 @@
 {
-  "name": "Aesthetic Stopwatch by Chinmay",
-  "short_name": "Stopwatch",
-  "description": "A beautiful, minimal, glassmorphic stopwatch for timing, productivity, and workouts",
-  "start_url": "/",
+  "id": "../",
+  "name": "Cadence — Stopwatch, Countdown Timer & Pomodoro",
+  "short_name": "Cadence",
+  "description": "Fast, distraction-free stopwatch, countdown timer, and Pomodoro focus clock with lap analytics, mini window, and offline support.",
+  "start_url": "../",
+  "scope": "../",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
-  "background_color": "#1a1a2e",
-  "theme_color": "#66a6ff",
   "orientation": "any",
-  "categories": ["productivity", "utilities", "tools"],
-  "lang": "en",
-  "scope": "/",
-  "prefer_related_applications": false,
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities", "fitness", "education"],
   "icons": [
     {
-      "src": "./assets/icons/favicon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./assets/icons/favicon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./assets/icons/favicon.svg",
+      "src": "../assets/icons/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "Quick Timer",
-      "short_name": "Timer",
-      "description": "Start timing instantly",
-      "url": "/?quick=timer",
-      "icons": [{ "src": "./assets/icons/favicon-32.png", "sizes": "32x32" }]
-    }
-  ],
-  "screenshots": [
+      "name": "Stopwatch",
+      "short_name": "Stopwatch",
+      "description": "Start precision timing with lap splits",
+      "url": "../#stopwatch",
+      "icons": [
+        {
+          "src": "../assets/icons/favicon.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
     {
-      "src": "./assets/icons/og-image.png",
-      "sizes": "1200x630",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Aesthetic Stopwatch Interface"
+      "name": "Countdown Timer",
+      "short_name": "Timer",
+      "description": "Set a custom countdown timer",
+      "url": "../#timer",
+      "icons": [
+        {
+          "src": "../assets/icons/favicon.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Pomodoro Focus",
+      "short_name": "Pomodoro",
+      "description": "Start a structured focus cycle",
+      "url": "../#pomodoro",
+      "icons": [
+        {
+          "src": "../assets/icons/favicon.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
