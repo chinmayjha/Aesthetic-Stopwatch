@@ -1,497 +1,762 @@
 <!DOCTYPE html>
-<html lang="en" prefix="og: http://ogp.me/ns#">
+<html lang="en" data-theme="obsidian" data-view="dial" data-state="idle">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title id="pageTitle">00:00 | Aesthetic Stopwatch | Chinmay</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Free aesthetic glassmorphic stopwatch with lap tracking, motivational quotes, and modern UI. Perfect for productivity, workouts, and time management. Works offline as PWA.">
-    <meta name="keywords" content="stopwatch, timer, glassmorphic, aesthetic, minimal, productivity, lap tracking, motivational quotes, PWA, offline, workout timer, pomodoro, time management">
-    <meta name="author" content="Chinmay">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#66a6ff">
-    <meta name="color-scheme" content="dark light">
-    <meta name="generator" content="Chinmay - Aesthetic Stopwatch">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="msapplication-TileColor" content="#66a6ff">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="mobile-web-app-capable" content="yes">
-    <link rel="canonical" href="https://stopwatch.chinmayjha.tech/">
-    <meta name="google-site-verification" content="08lr38zDvBn1hFkHZFZqgiJMIPTz1b4PyYP-owGZEm0" />
-    
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="./config/manifest.json">
-    
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" href="./assets/icons/favicon.png">
-    <link rel="apple-touch-icon" href="./assets/icons/favicon.png">
-    <link rel="mask-icon" href="./assets/icons/favicon.svg" color="#66a6ff">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Aesthetic Stopwatch | Chinmay">
-    <meta property="og:description" content="A beautiful, minimal, glassmorphic stopwatch for timing, productivity, and workouts. Lap tracking, themes, and more.">
-    <meta property="og:image" content="https://stopwatch.chinmayjha.tech/assets/icons/favicon.png">
-    <meta property="og:url" content="https://stopwatch.chinmayjha.tech/">
-    <meta property="og:site_name" content="Aesthetic Stopwatch">
-        <meta property="og:locale" content="en_US">
-    
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Aesthetic Stopwatch | Chinmay">
-    <meta name="twitter:description" content="A beautiful, minimal, glassmorphic stopwatch for timing, productivity, and workouts. Lap tracking, themes, and more.">
-    <meta name="twitter:image" content="https://stopwatch.chinmayjha.tech/assets/icons/favicon.png">
-    
-    <!-- Additional SEO Meta Tags -->
-    <meta name="application-name" content="Aesthetic Stopwatch">
-    <link rel="alternate" hreflang="en" href="https://stopwatch.chinmayjha.tech/">
-    
-    <!-- Early theme boot to avoid flash -->
-    <script>
-        (function(){
-            try {
-                var saved = localStorage.getItem('stopwatch_theme');
-                var theme = saved ? JSON.parse(saved) : 'dark';
-                var effective = theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme;
-                var cls = document.documentElement.classList;
-                cls.remove('theme-light','theme-dark');
-                cls.add('theme-' + effective);
-            } catch (e) {
-                document.documentElement.classList.add('theme-dark');
-            }
-        })();
-    </script>
-    
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="./assets/css/styles.css">
-    
-    <!-- Critical Performance Optimizations -->
-    <link rel="preload" href="./assets/css/styles.css" as="style">
-    <link rel="preload" href="./assets/js/script.js" as="script">
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    <link rel="dns-prefetch" href="https://zenquotes.io">
-    <link rel="dns-prefetch" href="https://api.quotable.io">
-    <!-- Performance hints -->
-    <meta name="format-detection" content="telephone=no">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-touch-fullscreen" content="yes">
-    
-    <!-- Google Fonts with Optimizations -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap&text=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.:,!?-" rel="stylesheet">
-    
-    <!-- Enhanced JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Aesthetic Stopwatch",
-        "alternateName": "Premium Glassmorphic Timer",
-        "description": "A beautiful, minimal, glassmorphic stopwatch for timing, productivity, and workouts. Features lap tracking, custom themes, and modern UI design.",
-        "url": "https://stopwatch.chinmayjha.tech/",
-        "applicationCategory": "ProductivityApplication",
-        "applicationSubCategory": "Timer",
-        "operatingSystem": "Web Browser",
-        "browserRequirements": "HTML5, CSS3, JavaScript ES6+",
-        "author": {
-            "@type": "Person",
-            "@id": "https://chinmayjha.tech/#person",
-            "name": "Chinmay Jha",
-            "url": "https://chinmayjha.tech",
-            "email": "chinmayjha2021@gmail.com",
-            "jobTitle": "Web Developer",
-            "description": "16-year-old web developer specializing in modern UI/UX design"
-        },
-        "creator": {
-            "@type": "Person",
-            "@id": "https://chinmayjha.tech/#person"
-        },
-        "publisher": {
-            "@type": "Person",
-            "@id": "https://chinmayjha.tech/#person"
-        },
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-        },
-        "featureList": [
-            "Precision timing with millisecond accuracy",
-            "Lap time tracking and comparison", 
-            "Multiple glassmorphic themes",
-            "Custom accent colors",
-            "Fullscreen mode",
-            "Keyboard shortcuts",
-            "Sound and vibration feedback",
-            "Responsive design",
-            "Offline functionality"
-        ],
-        "screenshot": "https://stopwatch.chinmayjha.tech/assets/icons/og-image.png",
-        "dateCreated": "2024-01-01",
-        "dateModified": "2025-10-08",
-        "version": "1.0.0",
-        "inLanguage": "en-US",
-        "accessibilityFeature": [
-            "alternativeText",
-            "highContrast", 
-            "keyboardNavigation",
-            "readingOrder"
-        ],
-        "accessibilityHazard": "none",
-        "accessibilityControl": [
-            "fullKeyboardControl",
-            "fullMouseControl", 
-            "fullTouchControl"
-        ]
-    }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title id="pageTitle">Cadence — Minimal Stopwatch, Countdown Timer &amp; Pomodoro</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description" content="Cadence is a fast, distraction-free stopwatch, countdown timer, and Pomodoro focus clock with lap analytics, Picture-in-Picture mini window, Screen Wake Lock, and offline PWA support.">
+  <meta name="keywords" content="stopwatch, online stopwatch, countdown timer, pomodoro timer, lap timer, minimal stopwatch, study timer, workout stopwatch, PWA timer, cadence">
+  <meta name="author" content="Chinmay Jha">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" id="themeColorMeta" content="#0b0c0e">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="application-name" content="Cadence">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cadence">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="google-site-verification" content="08lr38zDvBn1hFkHZFZqgiJMIPTz1b4PyYP-owGZEm0">
+  <link rel="canonical" href="https://cadence.chinmayjha.tech/">
+  <link rel="alternate" hreflang="en" href="https://cadence.chinmayjha.tech/">
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="./config/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" href="./assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/icons/favicon.png">
+  <link rel="mask-icon" href="./assets/icons/favicon.svg" color="#ff5500">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cadence.chinmayjha.tech/">
+  <meta property="og:site_name" content="Cadence">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cadence — Minimal Stopwatch, Countdown Timer &amp; Pomodoro">
+  <meta property="og:description" content="Precision timing instrument for study, workouts, and deep work. Drift-free stopwatch, countdown timer, Pomodoro cycles, lap analytics, and offline PWA support.">
+  <meta property="og:image" content="https://cadence.chinmayjha.tech/assets/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cadence — Minimal Swiss-inspired chronograph stopwatch, timer, and Pomodoro web app">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cadence — Minimal Stopwatch, Countdown Timer &amp; Pomodoro">
+  <meta name="twitter:description" content="Precision timing instrument for study, workouts, and deep work. Drift-free stopwatch, countdown timer, and Pomodoro cycles.">
+  <meta name="twitter:image" content="https://cadence.chinmayjha.tech/assets/icons/og-image.png">
+
+  <!-- Early Boot: Apply saved theme, view & accent before first paint -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("cadence_settings_v2");
+        if (!raw) return;
+        var s = JSON.parse(raw);
+        var root = document.documentElement;
+        if (s.theme && ["obsidian", "paper", "oled", "atmosphere"].indexOf(s.theme) !== -1) {
+          root.setAttribute("data-theme", s.theme);
+          var meta = document.getElementById("themeColorMeta");
+          if (meta) {
+            meta.setAttribute("content", s.theme === "paper" ? "#f5f4f0" : s.theme === "oled" ? "#000000" : "#0b0c0e");
+          }
+        }
+        if (s.view && ["dial", "minimal"].indexOf(s.view) !== -1) {
+          root.setAttribute("data-view", s.view);
+        }
+        if (typeof s.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(s.accent)) {
+          root.style.setProperty("--accent", s.accent);
+        }
+        if (localStorage.getItem("cadence_wallpaper_v2")) {
+          root.setAttribute("data-wallpaper", "true");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./assets/css/styles.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Cadence",
+    "alternateName": "Cadence Stopwatch & Timer",
+    "description": "Precision timing instrument combining a drift-free stopwatch with lap analytics, customizable countdown timer, and Pomodoro focus clock.",
+    "url": "https://cadence.chinmayjha.tech/",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "en-US",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Chinmay Jha",
+      "url": "https://chinmayjha.tech"
+    },
+    "screenshot": "https://cadence.chinmayjha.tech/assets/icons/og-image.png",
+    "featureList": [
+      "Drift-free stopwatch with centisecond precision and Calm Mode",
+      "Lap analytics with fastest/slowest highlights, notes, search, and CSV export",
+      "Customizable countdown timer with presets and quick +1m extension",
+      "Pomodoro focus cycles with custom intervals and session log",
+      "Picture-in-Picture mini floating window and Screen Wake Lock",
+      "Offline-first Progressive Web App with Obsidian, Paper, OLED, and Atmosphere themes"
+    ]
+  }
+  </script>
 </head>
-
 <body>
-    <!-- Hero Background -->
-    <div id="heroBg" class="hero-bg"></div>
-    
-    <!-- Navbar (top left, glassy, premium) -->
-    <nav class="navbar-premium">
-        <div class="navbar-content">
-            <div class="navbar-brand">
-                <span class="navbar-logo" aria-label="Stopwatch Logo">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="13" r="8"/>
-                        <path d="M12 9v4l2 2"/>
-                        <path d="M5 3L3 5"/>
-                        <path d="M19 3l2 2"/>
-                    </svg>
-                </span>
-                <span class="navbar-title">Stopwatch</span>
-            </div>
-            <span class="navbar-by">by Chinmay</span>
-        </div>
+  <a href="#mainContent" class="skip-link">Skip to timer</a>
+
+  <!-- Ambient / Wallpaper Layer -->
+  <div id="bgLayer" class="bg-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="app-header">
+    <div class="brand-group">
+      <a href="#stopwatch" class="brand" id="brandHome" aria-label="Cadence Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M23.5 6.8A12 12 0 1 0 27.6 18.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M16 16L22.5 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+          <circle cx="26.2" cy="10.2" r="1.8" fill="currentColor" opacity="0.55"/>
+        </svg>
+        <h1 class="brand-title">Cadence<span class="sr-only"> — Minimal Stopwatch, Countdown Timer &amp; Pomodoro</span></h1>
+      </a>
+      <button type="button" id="installAppBtn" class="install-pill" hidden>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Install</span>
+      </button>
+    </div>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-switcher" role="tablist" aria-label="Instrument mode">
+      <button type="button" class="mode-tab" role="tab" id="tabStopwatch" data-mode="stopwatch" aria-selected="true">
+        <span class="mode-tab-dot" aria-hidden="true"></span>
+        <span>Stopwatch</span>
+      </button>
+      <button type="button" class="mode-tab" role="tab" id="tabTimer" data-mode="timer" aria-selected="false">
+        <span class="mode-tab-dot" aria-hidden="true"></span>
+        <span>Timer</span>
+      </button>
+      <button type="button" class="mode-tab" role="tab" id="tabPomodoro" data-mode="pomodoro" aria-selected="false">
+        <span class="mode-tab-dot" aria-hidden="true"></span>
+        <span>Pomodoro</span>
+      </button>
     </nav>
-    
-    <!-- Main Content (centered timer, premium) -->
-    <main class="main-premium" role="main">
-        <!-- Motivational Quote Section -->
-        <div class="quote-container" id="quoteContainer">
-            <div class="quote-content">
-                <p id="quoteText" class="quote-text">Loading inspiration...</p>
-                <span id="quoteAuthor" class="quote-author">- Anonymous</span>
-            </div>
-        </div>
 
-        <section class="timer-premium" aria-labelledby="timeDisplay">
-            <div id="timeDisplay" class="time-premium" role="timer" aria-live="polite" aria-atomic="true">00:00</div>
-            <div id="subtitleHero" class="subtitle-premium" aria-live="polite">Ready to time your moments</div>
-            <div class="button-group-premium">
-                <button id="startPauseBtn" class="control-btn-premium primary" aria-label="Start or Pause">
-                    <span id="startPauseIcon" class="btn-icon"></span>
-                    <span class="btn-text">Start</span>
-                </button>
-                <button id="lapBtn" class="control-btn-premium secondary lap-btn-enhanced" aria-label="Lap" disabled>
-                    <span class="btn-icon lap-icon">
-                        <!-- Lucide Flag icon -->
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-                    </span>
-                    <span class="btn-text">Lap</span>
-                </button>
-                <button id="resetBtn" class="control-btn-premium secondary" aria-label="Reset" disabled>
-                    <span class="btn-text">Reset</span>
-                </button>
-            </div>
-        </section>
-        
-                <!-- Modern Responsive Lap Section -->
-                <section id="lapsContainer" class="laps-card hidden" aria-label="Lap Times" tabindex="-1">
-                    <div class="laps-card-inner">
-                        <header class="laps-header" role="banner">
-                            <div class="laps-header-main">
-                                <span class="laps-icon" aria-hidden="true">⏱️</span>
-                                <h2 class="laps-title">Lap Times</h2>
-                                <span class="laps-count" id="lapsCount">0</span>
-                            </div>
-                            <nav class="laps-actions" aria-label="Lap actions">
-                                <button id="copyLapsBtn" class="laps-action" title="Copy laps" aria-label="Copy laps">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                </button>
-                                <button id="exportLapsBtn" class="laps-action" title="Export CSV" aria-label="Export laps as CSV">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                </button>
-                                <button id="clearLapsBtn" class="laps-action danger" title="Clear all" aria-label="Clear all laps">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                                </button>
-                            </nav>
-                        </header>
-                        <div class="laps-stats-row">
-                            <div class="laps-stat">
-                                <div class="laps-stat-label">Best</div>
-                                <div class="laps-stat-value" id="bestLap">--:--</div>
-                            </div>
-                            <div class="laps-stat">
-                                <div class="laps-stat-label">Average</div>
-                                <div class="laps-stat-value" id="avgLap">--:--</div>
-                            </div>
-                            <div class="laps-stat">
-                                <div class="laps-stat-label">Last</div>
-                                <div class="laps-stat-value" id="lastLap">--:--</div>
-                            </div>
-                        </div>
-                        <div class="laps-list-outer">
-                            <input type="text" id="lapSearch" class="laps-search" placeholder="Search laps..." aria-label="Search laps">
-                            <ul class="laps-list" id="lapsList" role="list" aria-label="Lap times">
-                                <li class="laps-empty" id="lapsEmptyMsg" role="status" aria-live="polite">
-                                    <span class="laps-empty-icon">🏁</span>
-                                    <span class="laps-empty-title">No lap times yet</span>
-                                    <span class="laps-empty-desc">Start timing and press lap to begin!</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-    </main>
-
-    <!-- Enhanced Share Modal -->
-    <div id="shareOverlay" class="share-overlay"></div>
-    <div id="shareModal" class="share-modal-enhanced" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-        <div class="share-modal-header">
-            <div class="share-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="18" cy="5" r="3"/>
-                    <circle cx="6" cy="12" r="3"/>
-                    <circle cx="18" cy="19" r="3"/>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                </svg>
-            </div>
-            <h3 id="shareTitle">Share Stopwatch</h3>
-            <button id="closeShareBtn" class="share-close-btn" aria-label="Close">
-                ✕
-            </button>
-        </div>
-        <div class="share-modal-content">
-            <p class="share-description">Share this beautiful timer with your friends</p>
-            <div class="share-url-container">
-                <div class="url-display">
-                    <span class="url-text">https://stopwatch.chinmayjha.tech/</span>
-                </div>
-                <button id="copyUrlBtn" class="copy-share-btn" title="Copy link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                </button>
-                <!-- Hidden input for clipboard fallback -->
-                <input type="text" id="shareUrl" value="https://stopwatch.chinmayjha.tech/" readonly style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" tabindex="-1" aria-hidden="true" />
-                    Copy link
-                </button>
-            </div>
-            <div class="share-social">
-                <button class="social-btn twitter" data-platform="twitter">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-                    <span>Twitter</span>
-                </button>
-                <button class="social-btn whatsapp" data-platform="whatsapp">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.489 3.488"/></svg>
-                    <span>WhatsApp</span>
-                </button>
-                <button class="social-btn telegram" data-platform="telegram">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.10.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-                    <span>Telegram</span>
-                </button>
-            </div>
-        </div>
+    <!-- Utility Controls -->
+    <div class="header-actions">
+      <button type="button" id="viewToggleBtn" class="icon-btn" aria-label="Toggle dial or minimal view" data-tooltip="Switch View (V)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+      <button type="button" id="pipBtn" class="icon-btn" aria-label="Pop out mini timer window" data-tooltip="Mini Window (P)" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <rect x="12" y="11" width="7" height="6" rx="1"/>
+        </svg>
+      </button>
+      <button type="button" id="fullscreenBtn" class="icon-btn" aria-label="Toggle fullscreen" data-tooltip="Fullscreen (F)">
+        <svg id="fullscreenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+          <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+        </svg>
+      </button>
+      <button type="button" id="historyBtn" class="icon-btn" aria-label="Open session history" data-tooltip="History (H)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        <span id="historyBadge" class="icon-btn-badge" hidden></span>
+      </button>
+      <button type="button" id="settingsBtn" class="icon-btn" aria-label="Open settings" data-tooltip="Settings (,)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="21" x2="4" y2="14"/>
+          <line x1="4" y1="10" x2="4" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12" y2="3"/>
+          <line x1="20" y1="21" x2="20" y2="16"/>
+          <line x1="20" y1="12" x2="20" y2="3"/>
+          <line x1="2" y1="14" x2="6" y2="14"/>
+          <line x1="10" y1="8" x2="14" y2="8"/>
+          <line x1="18" y1="16" x2="22" y2="16"/>
+        </svg>
+      </button>
     </div>
-    
-    <!-- Developer Info Button (Bottom Left) -->
-    <div class="developer-info-btn" id="developerInfoBtn">
-        <span class="developer-avatar">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
+  </header>
+
+  <!-- Main Stage -->
+  <main id="mainContent" class="stage">
+    <section class="instrument" aria-label="Time Instrument">
+
+      <!-- Mode Context Bar -->
+      <div class="context-bar">
+        <!-- Stopwatch Context -->
+        <div id="stopwatchContext" class="chip-row">
+          <button type="button" id="precisionToggle" class="precision-toggle" aria-pressed="true" title="Toggle centiseconds or calm whole-second display">
+            <span>00:00.00</span>
+          </button>
+        </div>
+
+        <!-- Countdown Timer Presets -->
+        <div id="timerContext" class="chip-row" hidden>
+          <button type="button" class="chip-btn" data-preset-sec="60">1m</button>
+          <button type="button" class="chip-btn is-active" data-preset-sec="300">5m</button>
+          <button type="button" class="chip-btn" data-preset-sec="600">10m</button>
+          <button type="button" class="chip-btn" data-preset-sec="900">15m</button>
+          <button type="button" class="chip-btn" data-preset-sec="1500">25m</button>
+          <button type="button" class="chip-btn" data-preset-sec="2700">45m</button>
+          <button type="button" id="editTimerBtn" class="chip-btn" aria-pressed="false">Custom</button>
+        </div>
+
+        <!-- Pomodoro Phase Selector + Cycle Indicator -->
+        <div id="pomoContext" class="chip-row" hidden>
+          <button type="button" class="chip-btn is-active" data-pomo-phase="focus">Focus</button>
+          <button type="button" class="chip-btn" data-pomo-phase="short">Short Break</button>
+          <button type="button" class="chip-btn" data-pomo-phase="long">Long Break</button>
+          <div id="pomoCycle" class="pomo-cycle" aria-label="Pomodoro cycle progress">
+            <span class="pomo-dot is-current"></span>
+            <span class="pomo-dot"></span>
+            <span class="pomo-dot"></span>
+            <span class="pomo-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hybrid Chronograph Dial & Digital Readout -->
+      <div class="clock-stage">
+        <div class="dial-wrap">
+          <svg class="dial-svg" viewBox="0 0 360 360" aria-hidden="true">
+            <g id="dialTicks"></g>
+            <circle class="dial-track" cx="180" cy="180" r="154"/>
+            <circle id="dialProgress" class="dial-progress" cx="180" cy="180" r="154" stroke-dasharray="967.61" stroke-dashoffset="967.61"/>
+            <g id="dialMarkerGroup" class="dial-marker-group">
+              <circle class="dial-marker" cx="180" cy="26" r="4.5"/>
+            </g>
+          </svg>
+
+          <div class="clock-readout">
+            <div class="clock-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="statusText">Ready</span>
+            </div>
+
+            <!-- Main Time Readout -->
+            <div id="timeDisplay" class="time-display" role="timer" aria-live="off" aria-atomic="true">
+              <span id="timeMain">00:00</span><span id="timeMs" class="time-ms">.00</span>
+            </div>
+
+            <!-- Inline Timer Duration Editor -->
+            <div id="timerEditor" class="timer-editor" hidden>
+              <div class="timer-field">
+                <input type="number" id="timerHours" class="timer-input" min="0" max="99" value="00" inputmode="numeric" aria-label="Hours">
+                <span class="timer-field-label">Hrs</span>
+              </div>
+              <span class="timer-sep" aria-hidden="true">:</span>
+              <div class="timer-field">
+                <input type="number" id="timerMinutes" class="timer-input" min="0" max="59" value="05" inputmode="numeric" aria-label="Minutes">
+                <span class="timer-field-label">Min</span>
+              </div>
+              <span class="timer-sep" aria-hidden="true">:</span>
+              <div class="timer-field">
+                <input type="number" id="timerSeconds" class="timer-input" min="0" max="59" value="00" inputmode="numeric" aria-label="Seconds">
+                <span class="timer-field-label">Sec</span>
+              </div>
+            </div>
+
+            <!-- Context Sub-line: Live Split (Stopwatch) or Intention Label (Timer/Pomodoro) -->
+            <div class="clock-sub">
+              <div id="liveSplit" class="live-split" hidden>Lap 1 · 00:00.00</div>
+              <input type="text" id="intentionInput" class="intention-input" placeholder="Focusing on..." maxlength="60" autocomplete="off" aria-label="Session focus label" hidden>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Controls -->
+      <div class="controls">
+        <button type="button" id="secondaryLeftBtn" class="btn btn-secondary" disabled>
+          <span id="secondaryLeftLabel">Lap</span>
+        </button>
+
+        <button type="button" id="primaryBtn" class="btn btn-primary">
+          <svg id="primaryBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+          <span id="primaryBtnLabel">Start</span>
+        </button>
+
+        <button type="button" id="resetBtn" class="btn btn-secondary" disabled>
+          <span>Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stopwatch Laps Panel -->
+    <section id="lapsPanel" class="laps-panel" aria-label="Recorded Laps" hidden>
+      <div class="laps-header">
+        <div class="laps-heading">
+          <h2 class="laps-title">Laps</h2>
+          <span id="lapsCount" class="count-badge">0</span>
+        </div>
+        <div class="laps-actions">
+          <button type="button" id="copyLapsBtn" class="icon-btn" aria-label="Copy all laps" data-tooltip="Copy Laps">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
-        </span>
-        <span class="developer-tooltip">About Developer</span>
-    </div>
-
-    <!-- Developer Info Modal -->
-    <div class="developer-overlay" id="developerOverlay" style="display:none;"></div>
-    <div class="developer-modal" id="developerModal" role="dialog" aria-modal="true" aria-labelledby="developerTitle" style="display:none;">
-        <button class="close-btn" id="closeDeveloperBtn" aria-label="Close Developer Info">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
+          </button>
+          <button type="button" id="exportLapsBtn" class="icon-btn" aria-label="Export laps as CSV" data-tooltip="Export CSV">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-        </button>
-        <div class="developer-modal-content">
-            <div class="developer-header">
-                <div class="developer-photo">
-                    <img src="https://chinmayjha.tech/assets/img/favicon.jpg" alt="Chinmay Jha" class="developer-image">
-                </div>
-                <h2 class="developer-name" id="developerTitle">Chinmay Jha</h2>
-                <p class="developer-role">Student • Web Developer • Freelancer</p>
-            </div>
-            <div class="developer-bio">
-                <p>Hi, I’m Chinmay Jha, a 16-year-old web developer from India. I started coding at 11 with HTML and CSS, and since then, I’ve been building all kinds of fun and functional web projects—from simple websites to Discord bots. Over time, I’ve picked up JavaScript and now focus on creating clean, user-friendly interfaces.</p>
-                <p>This stopwatch is one of my personal projects, built to combine both functionality and aesthetics. I’m always experimenting and learning new things, and projects like this help me push my creativity and skills a little further each time.</p>
-            </div>
-            <div class="developer-links">
-                <a href="https://chinmayjha.tech" target="_blank" rel="noopener" class="developer-link website-link">
-                    <span class="link-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <line x1="2" y1="12" x2="22" y2="12"/>
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                        </svg>
-                    </span>
-                    <span class="link-text">Visit Website</span>
-                    <span class="link-url">chinmayjha.tech</span>
-                </a>
-                <a href="mailto:chinmayjha2021@gmail.com" class="developer-link email-link">
-                    <span class="link-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                    </span>
-                    <span class="link-text">Send Email</span>
-                    <span class="link-url">chinmayjha2021@gmail.com</span>
-                </a>
-            </div>
+          </button>
+          <button type="button" id="clearLapsBtn" class="icon-btn" aria-label="Clear all laps" data-tooltip="Clear Laps">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/>
+              <path d="M14 11v6"/>
+            </svg>
+          </button>
         </div>
+      </div>
+
+      <div class="laps-stats">
+        <div class="stat-cell">
+          <span class="stat-label">Fastest</span>
+          <span id="statBest" class="stat-value stat-value--fast">--:--</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Average</span>
+          <span id="statAvg" class="stat-value">--:--</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Slowest</span>
+          <span id="statSlow" class="stat-value stat-value--slow">--:--</span>
+        </div>
+      </div>
+
+      <div class="laps-search-bar">
+        <svg class="laps-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="lapSearch" class="laps-search-input" placeholder="Filter by lap number, time, or note..." autocomplete="off" aria-label="Filter recorded laps">
+        <button type="button" id="lapSearchClear" class="laps-search-clear" aria-label="Clear search" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="laps-columns" aria-hidden="true">
+        <span>#</span>
+        <span>Split &amp; Note</span>
+        <span>vs Avg</span>
+        <span>Total</span>
+        <span></span>
+      </div>
+
+      <ul id="lapsList" class="laps-list"></ul>
+      <div id="lapsEmptySearch" class="laps-empty-search" hidden>No matching laps found.</div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="app-footer">
+    <button type="button" id="focusCue" class="focus-cue" hidden title="Click for another focus cue"></button>
+    <div class="footer-bar">
+      <button type="button" id="shortcutsBtn" class="footer-link">
+        <span class="kbd">?</span>
+        <span>Shortcuts</span>
+      </button>
+      <button type="button" id="shareBtn" class="footer-link">Share</button>
+      <button type="button" id="aboutBtn" class="footer-link">Built by Chinmay</button>
+    </div>
+  </footer>
+
+  <!-- Shared Overlay Backdrop -->
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+  <!-- Settings Drawer -->
+  <aside id="settingsDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true" tabindex="-1">
+    <div class="drawer-header">
+      <h2 id="settingsTitle" class="drawer-title">Settings</h2>
+      <button type="button" class="icon-btn" data-close-overlay aria-label="Close settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
     </div>
 
-    <!-- Floating Action Button Group (Bottom Right) -->
-    <div class="fab-group">
-        <button class="fab-btn" id="shareBtn" aria-label="Share this stopwatch">
-            <span class="fab-icon">
-                <!-- Lucide Share2 icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </span>
-            <span class="fab-tooltip">Share</span>
-        </button>
-        <button class="fab-btn" id="fullscreenBtn" aria-label="Toggle Fullscreen">
-            <span class="fab-icon">
-                <!-- Expand arrows icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-            </span>
-            <span class="fab-tooltip">Focus Mode</span>
-        </button>
-        <button class="fab-btn" id="settingsToggle" aria-label="Open Settings">
-            <span class="fab-icon">
-                <!-- Simple sliders icon -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="4" y1="21" x2="4" y2="14"></line>
-                    <line x1="4" y1="10" x2="4" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="12"></line>
-                    <line x1="12" y1="8" x2="12" y2="3"></line>
-                    <line x1="20" y1="21" x2="20" y2="16"></line>
-                    <line x1="20" y1="12" x2="20" y2="3"></line>
-                    <line x1="1" y1="14" x2="7" y2="14"></line>
-                    <line x1="9" y1="8" x2="15" y2="8"></line>
-                    <line x1="17" y1="16" x2="23" y2="16"></line>
-                </svg>
-            </span>
-            <span class="fab-tooltip">Customize</span>
-        </button>
+    <div class="drawer-body">
+      <!-- Theme -->
+      <section class="setting-section">
+        <h3 class="setting-heading">Theme</h3>
+        <div class="theme-grid">
+          <button type="button" class="theme-card is-active" data-theme-option="obsidian">
+            <span class="theme-swatch theme-swatch--obsidian" aria-hidden="true"></span>
+            <span>Obsidian</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-option="paper">
+            <span class="theme-swatch theme-swatch--paper" aria-hidden="true"></span>
+            <span>Paper</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-option="oled">
+            <span class="theme-swatch theme-swatch--oled" aria-hidden="true"></span>
+            <span>OLED</span>
+          </button>
+          <button type="button" class="theme-card" data-theme-option="atmosphere">
+            <span class="theme-swatch theme-swatch--atmosphere" aria-hidden="true"></span>
+            <span>Atmosphere</span>
+          </button>
+        </div>
+
+        <div class="wallpaper-row">
+          <label for="wallpaperUpload" class="upload-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Upload Custom Wallpaper</span>
+            <input type="file" id="wallpaperUpload" accept="image/*" hidden>
+          </label>
+          <button type="button" id="clearWallpaperBtn" class="btn-ghost btn-danger-ghost" hidden>Remove</button>
+        </div>
+      </section>
+
+      <!-- Accent Color -->
+      <section class="setting-section">
+        <h3 class="setting-heading">Accent Color</h3>
+        <div class="swatch-row">
+          <button type="button" class="color-swatch is-active" data-accent="#ff5500" style="--swatch-color: #ff5500;" aria-label="Signal Orange"></button>
+          <button type="button" class="color-swatch" data-accent="#3b82f6" style="--swatch-color: #3b82f6;" aria-label="Cobalt Blue"></button>
+          <button type="button" class="color-swatch" data-accent="#10b981" style="--swatch-color: #10b981;" aria-label="Emerald"></button>
+          <button type="button" class="color-swatch" data-accent="#f59e0b" style="--swatch-color: #f59e0b;" aria-label="Amber"></button>
+          <button type="button" class="color-swatch" data-accent="#ef4444" style="--swatch-color: #ef4444;" aria-label="Crimson"></button>
+          <button type="button" class="color-swatch" data-accent="#8b5cf6" style="--swatch-color: #8b5cf6;" aria-label="Violet"></button>
+          <label class="color-custom-wrap" title="Custom accent color">
+            <input type="color" id="accentPicker" class="color-custom-input" value="#ff5500" aria-label="Pick custom accent color">
+          </label>
+        </div>
+      </section>
+
+      <!-- Clock Display View -->
+      <section class="setting-section">
+        <h3 class="setting-heading">Clock Style</h3>
+        <div class="segment-control">
+          <button type="button" class="segment-btn is-active" data-view-option="dial">Chronograph Dial</button>
+          <button type="button" class="segment-btn" data-view-option="minimal">Minimal Digits</button>
+        </div>
+      </section>
+
+      <!-- Pomodoro Durations -->
+      <section class="setting-section">
+        <h3 class="setting-heading">Pomodoro Intervals (Minutes)</h3>
+        <div class="pomo-inputs">
+          <div class="number-field">
+            <label for="pomoFocusInput">Focus</label>
+            <input type="number" id="pomoFocusInput" min="1" max="120" value="25" inputmode="numeric">
+          </div>
+          <div class="number-field">
+            <label for="pomoShortInput">Short</label>
+            <input type="number" id="pomoShortInput" min="1" max="60" value="5" inputmode="numeric">
+          </div>
+          <div class="number-field">
+            <label for="pomoLongInput">Long</label>
+            <input type="number" id="pomoLongInput" min="1" max="90" value="15" inputmode="numeric">
+          </div>
+        </div>
+      </section>
+
+      <!-- Preferences -->
+      <section class="setting-section">
+        <h3 class="setting-heading">Preferences</h3>
+
+        <label class="switch-row">
+          <span class="switch-meta">
+            <span class="switch-label">Centiseconds Precision</span>
+            <span class="switch-desc">Show .00 hundredths in stopwatch</span>
+          </span>
+          <input type="checkbox" id="centisecondsToggle" class="switch-input" checked>
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-meta">
+            <span class="switch-label">Auto-Start Next Phase</span>
+            <span class="switch-desc">Continue Pomodoro breaks &amp; focus automatically</span>
+          </span>
+          <input type="checkbox" id="autoAdvanceToggle" class="switch-input">
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-meta">
+            <span class="switch-label">Sound &amp; Completion Chime</span>
+            <span class="switch-desc">Tactile clicks and soft timer bell</span>
+          </span>
+          <input type="checkbox" id="soundToggle" class="switch-input" checked>
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-meta">
+            <span class="switch-label">Haptic Vibration</span>
+            <span class="switch-desc">Subtle feedback on supported devices</span>
+          </span>
+          <input type="checkbox" id="vibrationToggle" class="switch-input" checked>
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-meta">
+            <span class="switch-label">Keep Screen Awake</span>
+            <span class="switch-desc">Prevent sleep while a timer is running</span>
+          </span>
+          <input type="checkbox" id="wakeLockToggle" class="switch-input" checked>
+        </label>
+
+        <label class="switch-row">
+          <span class="switch-meta">
+            <span class="switch-label">Subtle Focus Cue</span>
+            <span class="switch-desc">Quiet minimalist quote line in footer</span>
+          </span>
+          <input type="checkbox" id="focusCueToggle" class="switch-input">
+        </label>
+      </section>
     </div>
 
-    <!-- Settings Panel (side panel, glassy, fixed right) -->
-    <div id="settingsOverlay" class="settings-overlay"></div>
-    <aside id="settingsPanel" class="settings-panel" tabindex="-1" aria-modal="true" role="dialog">
-        <div class="settings-content" role="document">
-            <div class="settings-header">
-                <span class="settings-title">Settings</span>
-                <button id="closeSettingsBtn" class="close-btn" aria-label="Close Settings">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
-            </div>
-            <div class="settings-body">
-                <div class="setting-group">
-                <div class="setting-group">
-                    <div class="setting-label">Background Presets</div>
-                    <div class="background-presets">
-                        <button class="preset-btn" data-bg="morning-mist" aria-label="Morning Mist" style="background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');"></button>
-                        <button class="preset-btn" data-bg="cyber-night" aria-label="Cyber Night" style="background-image:url('https://plus.unsplash.com/premium_photo-1720694818685-60a176ddfedf?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YWVzdGhldGljfGVufDB8fDB8fHww');"></button>
-                        <button class="preset-btn" data-bg="cotton-candy" aria-label="Cotton Candy" style="background-image:url('https://images.unsplash.com/photo-1504253492562-cbc4dc540fcb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGFlc3RoZXRpY3xlbnwwfHwwfHx8MA%3D%3D');"></button>
-                        <button class="preset-btn" data-bg="minimal-sand" aria-label="Minimal Sand" style="background-image:url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=600&q=80');"></button>
-                    </div>
-                    <div class="custom-background">
-                        <label for="backgroundUpload" class="file-upload-label">
-                            <input type="file" id="backgroundUpload" accept="image/*" hidden />
-                            Upload Custom Image
-                        </label>
-                    </div>
-                </div>
-                
-                <!-- Theme Section -->
-                <div class="setting-group">
-                    <div class="setting-label">Theme</div>
-                    <div class="theme-selector">
-                        <label class="theme-option">
-                            <input type="radio" name="theme" value="light">
-                            <span class="theme-radio"></span>
-                            <span class="theme-text">Light</span>
-                        </label>
-                        <label class="theme-option">
-                            <input type="radio" name="theme" value="dark" checked>
-                            <span class="theme-radio"></span>
-                            <span class="theme-text">Dark</span>
-                        </label>
-                        <label class="theme-option">
-                            <input type="radio" name="theme" value="auto">
-                            <span class="theme-radio"></span>
-                            <span class="theme-text">Auto</span>
-                        </label>
-                    </div>
-                </div>
+    <div class="drawer-footer">
+      <button type="button" id="resetSettingsBtn" class="btn-ghost btn-danger-ghost">Reset defaults</button>
+      <span class="history-meta">Cadence v2.0</span>
+    </div>
+  </aside>
 
-                <!-- Accent Color Section -->
-                <div class="setting-group">
-                    <div class="setting-label">Accent Color</div>
-                    <div class="color-picker-wrapper">
-                        <div class="custom-color-picker-container">
-                            <input type="color" id="accentColorPicker" value="#66a6ff">
-                        </div>
-                        <div class="color-presets">
-                            <button class="color-preset" data-color="#66a6ff" style="background: #66a6ff;"></button>
-                            <button class="color-preset" data-color="#ff6b6b" style="background: #ff6b6b;"></button>
-                            <button class="color-preset" data-color="#4ecdc4" style="background: #4ecdc4;"></button>
-                            <button class="color-preset" data-color="#ffe66d" style="background: #ffe66d;"></button>
-                            <button class="color-preset" data-color="#ff8cc8" style="background: #ff8cc8;"></button>
-                        </div>
-                    </div>
-                </div>
+  <!-- History Drawer -->
+  <aside id="historyDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="historyTitle" aria-hidden="true" tabindex="-1">
+    <div class="drawer-header">
+      <h2 id="historyTitle" class="drawer-title">Session History</h2>
+      <button type="button" class="icon-btn" data-close-overlay aria-label="Close history">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
 
-                <!-- Sound & Vibration Section -->
-                <div class="setting-group">
-                    <div class="setting-label">Sound & Vibration</div>
-                    <div class="toggle-group">
-                        <label class="custom-toggle">
-                            <input type="checkbox" id="soundToggle" checked>
-                            <span class="toggle-checkbox"></span>
-                            <span class="toggle-text">Sound Effects</span>
-                        </label>
-                        <label class="custom-toggle">
-                            <input type="checkbox" id="vibrationToggle" checked>
-                            <span class="toggle-checkbox"></span>
-                            <span class="toggle-text">Vibration</span>
-                        </label>
-                    </div>
-                </div>
-
-            </div>
+    <div class="drawer-body">
+      <div class="history-summary">
+        <div class="summary-card">
+          <span class="stat-label">Today's Total</span>
+          <span id="historyTodayTime" class="stat-value">00:00</span>
         </div>
-    </aside>
-    
-    <!-- Audio Elements -->
-    <audio id="tickSound" preload="auto">
-        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmceAjiS2faActMEJIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmceAjiS2faActMEJIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmceAjiS2faActMEJIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmceAjiS2faActMEJIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmceAjiS2faActMEJIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmceAjiS2faActME" type="audio/wav">
-    </audio>
+        <div class="summary-card">
+          <span class="stat-label">Pomodoros Today</span>
+          <span id="historyTodayPomos" class="stat-value">0</span>
+        </div>
+      </div>
 
-    <!-- JavaScript -->
-    <!-- Lucide Icons (global UMD) -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="./assets/js/script.js"></script>
+      <ul id="historyList" class="history-list"></ul>
+
+      <div id="historyEmpty" class="empty-state">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <polyline points="12 7 12 12 15 15"/>
+        </svg>
+        <p class="empty-state-title">No sessions logged yet</p>
+        <p class="empty-state-desc">Completed timers, Pomodoros, and stopwatch runs over 5 seconds are saved locally here.</p>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" id="exportHistoryBtn" class="btn-ghost">Export CSV</button>
+      <button type="button" id="clearHistoryBtn" class="btn-ghost btn-danger-ghost">Clear History</button>
+    </div>
+  </aside>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" aria-hidden="true" tabindex="-1">
+    <div class="modal-header">
+      <h2 id="shortcutsTitle" class="modal-title">Keyboard Shortcuts</h2>
+      <button type="button" class="icon-btn" data-close-overlay aria-label="Close shortcuts">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="shortcuts-list">
+        <div class="shortcut-row">
+          <span>Start / Pause</span>
+          <span class="shortcut-keys"><span class="kbd">Space</span></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Record Lap / +1m / Skip Phase</span>
+          <span class="shortcut-keys"><span class="kbd">L</span></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Reset Active Timer</span>
+          <span class="shortcut-keys"><span class="kbd">R</span></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Switch Mode (Stopwatch / Timer / Pomodoro)</span>
+          <span class="shortcut-keys"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Toggle Dial / Minimal View</span>
+          <span class="shortcut-keys"><span class="kbd">V</span></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Fullscreen Focus Mode</span>
+          <span class="shortcut-keys"><span class="kbd">F</span></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Pop Out Mini Window</span>
+          <span class="shortcut-keys"><span class="kbd">P</span></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Open History / Settings</span>
+          <span class="shortcut-keys"><span class="kbd">H</span><span class="kbd">,</span></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Close Any Panel</span>
+          <span class="shortcut-keys"><span class="kbd">Esc</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="shareModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" aria-hidden="true" tabindex="-1">
+    <div class="modal-header">
+      <h2 id="shareTitle" class="modal-title">Share Cadence</h2>
+      <button type="button" class="icon-btn" data-close-overlay aria-label="Close share dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="share-url-box">
+        <input type="text" id="shareUrlInput" class="share-url-input" value="https://cadence.chinmayjha.tech/" readonly aria-label="Shareable URL">
+        <button type="button" id="copyShareUrlBtn" class="share-copy-btn">Copy</button>
+      </div>
+      <div class="social-grid">
+        <button type="button" class="social-btn" data-platform="twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>X / Twitter</span>
+        </button>
+        <button type="button" class="social-btn" data-platform="whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </button>
+        <button type="button" class="social-btn" data-platform="telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <span>Telegram</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Developer Modal -->
+  <div id="aboutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true" tabindex="-1">
+    <div class="modal-header">
+      <h2 id="aboutTitle" class="modal-title">About Cadence</h2>
+      <button type="button" class="icon-btn" data-close-overlay aria-label="Close about dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="about-hero">
+        <img src="https://chinmayjha.tech/assets/img/favicon.jpg" alt="Chinmay Jha" class="about-avatar" loading="lazy" width="56" height="56">
+        <div>
+          <h3 class="about-name">Chinmay Jha</h3>
+          <p class="about-role">Web Developer &amp; UI Craftsman</p>
+        </div>
+      </div>
+
+      <p class="about-bio">
+        Cadence was built to be a fast, zero-distraction timing instrument—no logins, no ads, and no visual noise. Whether you are tracking workout splits, running deep-work Pomodoros, or timing study blocks, everything runs privately and offline right in your browser.
+      </p>
+
+      <div class="about-links">
+        <a href="https://chinmayjha.tech" target="_blank" rel="noopener noreferrer" class="about-link">
+          <span class="about-link-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>Portfolio</span>
+          </span>
+          <span class="about-link-url">chinmayjha.tech</span>
+        </a>
+        <a href="https://github.com/chinmayjha" target="_blank" rel="noopener noreferrer" class="about-link">
+          <span class="about-link-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+            <span>GitHub</span>
+          </span>
+          <span class="about-link-url">github.com/chinmayjha</span>
+        </a>
+        <a href="mailto:chinmayjha2021@gmail.com" class="about-link">
+          <span class="about-link-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span>Email</span>
+          </span>
+          <span class="about-link-url">chinmayjha2021@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Screen Reader Regions -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="srAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./assets/js/script.js" defer></script>
 </body>
 </html>
