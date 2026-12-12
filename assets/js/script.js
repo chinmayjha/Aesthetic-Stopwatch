@@ -1,6 +1,6 @@
 /**
  * ==========================================================================
- * CADENCE — Precision Stopwatch, Countdown Timer & Pomodoro (v2.0)
+ * CADENCE — Precision Stopwatch, Countdown Timer & Pomodoro (v2.0.1)
  * Zero-dependency, offline-first modular timing engine
  * ==========================================================================
  */
@@ -18,11 +18,12 @@
     wallpaper: "cadence_wallpaper_v2",
   };
 
-  const DEFAULT_TITLE =
-    "Cadence — Minimal Stopwatch, Countdown Timer & Pomodoro";
+  const DEFAULT_TITLE = "Cadence — Minimal Stopwatch, Countdown Timer & Pomodoro";
   const SHARE_BASE_URL = "https://cadence.chinmayjha.tech/";
   const DIAL_RADIUS = 154;
   const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS; // ~967.61
+  const MAX_TIMER_SEC = 99 * 3600 + 59 * 60 + 59; // 99:59:59
+  const MAX_TIMER_MS = MAX_TIMER_SEC * 1000;
   const MAX_HISTORY_ITEMS = 120;
   const MIN_LOG_MS = 5000;
 
@@ -56,17 +57,12 @@
 
   const ICONS = {
     play: '<polygon points="6 4 20 12 6 20 6 4"></polygon>',
-    pause:
-      '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>',
-    restart:
-      '<path d="M3 12a9 9 0 1 0 3-6.7L3 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>',
-    expand:
-      '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
-    compress:
-      '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
+    pause: '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>',
+    restart: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>',
+    expand: '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+    compress: '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
     copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-    trash:
-      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
+    trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
   };
 
   // ------------------------------------------------------------------------
@@ -97,7 +93,7 @@
   }
 
   function pad2(n) {
-    return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+    return String(Math.max(0, Math.floor(Number(n) || 0))).padStart(2, "0");
   }
 
   function formatParts(ms, includeMs = false) {
@@ -143,7 +139,7 @@
   }
 
   function hexToRgb(hex) {
-    const clean = hex.replace("#", "");
+    const clean = String(hex || "").replace("#", "");
     if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 255, g: 85, b: 0 };
     return {
       r: parseInt(clean.slice(0, 2), 16),
@@ -152,18 +148,25 @@
     };
   }
 
-  function darkenHex(hex, factor = 0.88) {
-    const { r, g, b } = hexToRgb(hex);
-    const toHex = (v) =>
-      pad2(clamp(Math.round(v * factor), 0, 255).toString(16));
+  function rgbToHex(r, g, b) {
+    const toHex = (v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, "0");
     return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  }
+
+  function getHoverAccent(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    // Lighten very dark custom accents on hover; darken normal/bright accents cleanly
+    if (lum < 0.18) {
+      return rgbToHex(r + (255 - r) * 0.18, g + (255 - g) * 0.18, b + (255 - b) * 0.18);
+    }
+    return rgbToHex(r * 0.87, g * 0.87, b * 0.87);
   }
 
   function getContrastColor(hex) {
     const { r, g, b } = hexToRgb(hex);
-    // Relative luminance approximation (WCAG)
     const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return lum > 0.64 ? "#111316" : "#ffffff";
+    return lum > 0.62 ? "#111316" : "#ffffff";
   }
 
   function escapeCsvCell(value) {
@@ -220,26 +223,14 @@
 
       const now = ctx.currentTime;
 
-      const tone = (
-        freq,
-        startOffset,
-        duration,
-        peakGain = 0.08,
-        wave = "sine",
-      ) => {
+      const tone = (freq, startOffset, duration, peakGain = 0.08, wave = "sine") => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = wave;
         osc.frequency.setValueAtTime(freq, now + startOffset);
         gain.gain.setValueAtTime(0.0001, now + startOffset);
-        gain.gain.exponentialRampToValueAtTime(
-          peakGain,
-          now + startOffset + 0.012,
-        );
-        gain.gain.exponentialRampToValueAtTime(
-          0.0001,
-          now + startOffset + duration,
-        );
+        gain.gain.exponentialRampToValueAtTime(peakGain, now + startOffset + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now + startOffset);
@@ -262,7 +253,6 @@
           tone(440, 0, 0.09, 0.05, "sine");
           break;
         case "complete":
-          // Warm harmonic 3-note studio chime (C5 -> E5 -> G5)
           tone(523.25, 0, 0.45, 0.09, "sine");
           tone(659.25, 0.14, 0.5, 0.09, "sine");
           tone(783.99, 0.28, 0.75, 0.1, "triangle");
@@ -360,7 +350,6 @@
       el.setAttribute("aria-hidden", "false");
       document.body.classList.add("scroll-locked");
 
-      // Move focus to first interactive control or dialog container
       requestAnimationFrame(() => {
         const focusable = this.getFocusable(el);
         (focusable[0] || el).focus({ preventScroll: true });
@@ -391,8 +380,8 @@
     getFocusable(root) {
       return Array.from(
         root.querySelectorAll(
-          'a[href], button:not([disabled]), input:not([disabled]):not([hidden]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        ),
+          'a[href], button:not([disabled]), input:not([disabled]):not([hidden]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
       ).filter((node) => node.offsetParent !== null);
     }
 
@@ -416,10 +405,7 @@
   // ------------------------------------------------------------------------
   class CadenceApp {
     constructor() {
-      this.settings = {
-        ...DEFAULT_SETTINGS,
-        ...(safeStorageGet(STORAGE_KEYS.settings) || {}),
-      };
+      this.settings = { ...DEFAULT_SETTINGS, ...(safeStorageGet(STORAGE_KEYS.settings) || {}) };
       this.history = Array.isArray(safeStorageGet(STORAGE_KEYS.history))
         ? safeStorageGet(STORAGE_KEYS.history)
         : [];
@@ -444,7 +430,7 @@
           running: false,
           elapsedMs: 0,
           startedAt: null,
-          laps: [], // { id, number, splitMs, totalMs, note }
+          laps: [],
         },
         timer: {
           running: false,
@@ -457,8 +443,8 @@
         pomodoro: {
           running: false,
           finished: false,
-          phase: "focus", // focus | short | long
-          cycleIndex: 0, // 0..3
+          phase: "focus",
+          cycleIndex: 0,
           remainingMs: this.settings.pomoFocusMin * 60 * 1000,
           durationMs: this.settings.pomoFocusMin * 60 * 1000,
           endsAt: null,
@@ -512,14 +498,10 @@
         stopwatchContext: $("stopwatchContext"),
         precisionToggle: $("precisionToggle"),
         timerContext: $("timerContext"),
-        timerPresetBtns: Array.from(
-          document.querySelectorAll("[data-preset-sec]"),
-        ),
+        timerPresetBtns: Array.from(document.querySelectorAll("[data-preset-sec]")),
         editTimerBtn: $("editTimerBtn"),
         pomoContext: $("pomoContext"),
-        pomoPhaseBtns: Array.from(
-          document.querySelectorAll("[data-pomo-phase]"),
-        ),
+        pomoPhaseBtns: Array.from(document.querySelectorAll("[data-pomo-phase]")),
         pomoCycle: $("pomoCycle"),
 
         // Dial & Readout
@@ -602,9 +584,7 @@
         // Share Controls
         shareUrlInput: $("shareUrlInput"),
         copyShareUrlBtn: $("copyShareUrlBtn"),
-        socialBtns: Array.from(
-          document.querySelectorAll(".social-btn[data-platform]"),
-        ),
+        socialBtns: Array.from(document.querySelectorAll(".social-btn[data-platform]")),
 
         // Regions
         toastRegion: $("toastRegion"),
@@ -633,19 +613,13 @@
         line.setAttribute("y1", (cy + innerR * Math.sin(angleRad)).toFixed(2));
         line.setAttribute("x2", (cx + outerR * Math.cos(angleRad)).toFixed(2));
         line.setAttribute("y2", (cy + outerR * Math.sin(angleRad)).toFixed(2));
-        line.setAttribute(
-          "class",
-          isMajor ? "dial-tick dial-tick--major" : "dial-tick",
-        );
+        line.setAttribute("class", isMajor ? "dial-tick dial-tick--major" : "dial-tick");
         frag.appendChild(line);
       }
 
       this.dom.dialTicks.innerHTML = "";
       this.dom.dialTicks.appendChild(frag);
-      this.dom.dialProgress?.setAttribute(
-        "stroke-dasharray",
-        DIAL_CIRCUMFERENCE.toFixed(2),
-      );
+      this.dom.dialProgress?.setAttribute("stroke-dasharray", DIAL_CIRCUMFERENCE.toFixed(2));
     }
 
     // ----------------------------------------------------------------------
@@ -657,21 +631,17 @@
 
       // Theme & mobile status-bar color
       root.setAttribute("data-theme", s.theme);
-      const themeHex =
-        s.theme === "paper"
-          ? "#f5f4f0"
-          : s.theme === "oled"
-            ? "#000000"
-            : "#0b0c0e";
+      const themeHex = s.theme === "paper" ? "#f5f4f0" : s.theme === "oled" ? "#000000" : "#0b0c0e";
       this.dom.themeColorMeta?.setAttribute("content", themeHex);
 
       // View mode
       root.setAttribute("data-view", s.view);
 
-      // Accent palette tokens
+      // Accent palette tokens (valid 6-digit hover hex guaranteed)
       const { r, g, b } = hexToRgb(s.accent);
+      const hoverHex = getHoverAccent(s.accent);
       root.style.setProperty("--accent", s.accent);
-      root.style.setProperty("--accent-hover", darkenHex(s.accent, 0.87));
+      root.style.setProperty("--accent-hover", hoverHex);
       root.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.14)`);
       root.style.setProperty("--accent-border", `rgba(${r}, ${g}, ${b}, 0.36)`);
       root.style.setProperty("--accent-contrast", getContrastColor(s.accent));
@@ -684,7 +654,7 @@
       this.dom.accentBtns.forEach((btn) => {
         btn.classList.toggle(
           "is-active",
-          btn.dataset.accent.toLowerCase() === s.accent.toLowerCase(),
+          btn.dataset.accent.toLowerCase() === s.accent.toLowerCase()
         );
       });
       if (this.dom.accentPicker) this.dom.accentPicker.value = s.accent;
@@ -693,30 +663,23 @@
         btn.classList.toggle("is-active", btn.dataset.viewOption === s.view);
       });
 
-      if (this.dom.pomoFocusInput)
-        this.dom.pomoFocusInput.value = s.pomoFocusMin;
-      if (this.dom.pomoShortInput)
-        this.dom.pomoShortInput.value = s.pomoShortMin;
+      if (this.dom.pomoFocusInput) this.dom.pomoFocusInput.value = s.pomoFocusMin;
+      if (this.dom.pomoShortInput) this.dom.pomoShortInput.value = s.pomoShortMin;
       if (this.dom.pomoLongInput) this.dom.pomoLongInput.value = s.pomoLongMin;
 
-      if (this.dom.centisecondsToggle)
-        this.dom.centisecondsToggle.checked = s.centiseconds;
-      if (this.dom.autoAdvanceToggle)
-        this.dom.autoAdvanceToggle.checked = s.autoAdvance;
+      if (this.dom.centisecondsToggle) this.dom.centisecondsToggle.checked = s.centiseconds;
+      if (this.dom.autoAdvanceToggle) this.dom.autoAdvanceToggle.checked = s.autoAdvance;
       if (this.dom.soundToggle) this.dom.soundToggle.checked = s.sound;
-      if (this.dom.vibrationToggle)
-        this.dom.vibrationToggle.checked = s.vibration;
+      if (this.dom.vibrationToggle) this.dom.vibrationToggle.checked = s.vibration;
       if (this.dom.wakeLockToggle) this.dom.wakeLockToggle.checked = s.wakeLock;
       if (this.dom.focusCueToggle) this.dom.focusCueToggle.checked = s.focusCue;
 
       // Precision toggle pill
       if (this.dom.precisionToggle) {
-        this.dom.precisionToggle.setAttribute(
-          "aria-pressed",
-          String(s.centiseconds),
-        );
-        this.dom.precisionToggle.querySelector("span").textContent =
-          s.centiseconds ? "00:00.00" : "00:00 · Calm";
+        this.dom.precisionToggle.setAttribute("aria-pressed", String(s.centiseconds));
+        this.dom.precisionToggle.querySelector("span").textContent = s.centiseconds
+          ? "00:00.00"
+          : "00:00 · Calm";
       }
 
       // Focus cue visibility
@@ -729,11 +692,7 @@
 
       // Update idle Pomodoro remaining time if durations changed
       const pomo = this.state.pomodoro;
-      if (
-        !pomo.running &&
-        !pomo.finished &&
-        pomo.remainingMs === pomo.durationMs
-      ) {
+      if (!pomo.running && !pomo.finished && pomo.remainingMs === pomo.durationMs) {
         const dur = this.getPomoPhaseDurationMs(pomo.phase);
         pomo.durationMs = dur;
         pomo.remainingMs = dur;
@@ -750,8 +709,7 @@
         if (dataUrl && this.dom.bgLayer) {
           this.dom.bgLayer.style.backgroundImage = `url("${dataUrl}")`;
           this.dom.root.setAttribute("data-wallpaper", "true");
-          if (this.dom.clearWallpaperBtn)
-            this.dom.clearWallpaperBtn.hidden = false;
+          if (this.dom.clearWallpaperBtn) this.dom.clearWallpaperBtn.hidden = false;
         } else {
           this.clearWallpaper(false);
         }
@@ -768,7 +726,6 @@
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          // Compress & cap dimensions to avoid localStorage QuotaExceededError
           const maxDim = 1600;
           let { width, height } = img;
           if (width > maxDim || height > maxDim) {
@@ -790,8 +747,7 @@
               this.dom.bgLayer.style.backgroundImage = `url("${compressed}")`;
             }
             this.dom.root.setAttribute("data-wallpaper", "true");
-            if (this.dom.clearWallpaperBtn)
-              this.dom.clearWallpaperBtn.hidden = false;
+            if (this.dom.clearWallpaperBtn) this.dom.clearWallpaperBtn.hidden = false;
             this.settings.theme = "atmosphere";
             this.applySettings();
             this.toast("Custom wallpaper applied.");
@@ -847,9 +803,7 @@
     // ----------------------------------------------------------------------
     getStopwatchElapsedMs(now = Date.now()) {
       const sw = this.state.stopwatch;
-      return sw.running && sw.startedAt
-        ? Math.max(0, now - sw.startedAt)
-        : sw.elapsedMs;
+      return sw.running && sw.startedAt ? Math.max(0, now - sw.startedAt) : sw.elapsedMs;
     }
 
     getCountdownRemainingMs(bucket, now = Date.now()) {
@@ -880,7 +834,10 @@
       if (this.mode === "stopwatch") {
         this.toggleStopwatch();
       } else if (this.mode === "timer") {
-        if (this.isEditingTimer) this.commitTimerEditor(true);
+        if (this.isEditingTimer) {
+          const valid = this.commitTimerEditor(true);
+          if (!valid) return;
+        }
         this.toggleCountdown("timer");
       } else {
         this.toggleCountdown("pomodoro");
@@ -933,8 +890,7 @@
       const totalMs = this.getStopwatchElapsedMs();
       if (!sw.running && totalMs === 0) return;
 
-      const prevTotal =
-        sw.laps.length > 0 ? sw.laps[sw.laps.length - 1].totalMs : 0;
+      const prevTotal = sw.laps.length > 0 ? sw.laps[sw.laps.length - 1].totalMs : 0;
       const splitMs = Math.max(0, totalMs - prevTotal);
 
       sw.laps.push({
@@ -949,6 +905,7 @@
       this.vibrate(20);
       this.renderLaps();
       this.renderControls();
+      this.renderClock(Date.now());
       this.persistState();
     }
 
@@ -957,16 +914,12 @@
       const currentElapsed = this.getStopwatchElapsedMs();
       if (!sw.running && currentElapsed === 0 && sw.laps.length === 0) return;
 
-      // Snapshot for 5-second Undo
       let loggedId = null;
       if (currentElapsed >= MIN_LOG_MS) {
         loggedId = this.logSession({
           mode: "stopwatch",
           durationMs: currentElapsed,
-          note:
-            sw.laps.length > 0
-              ? `${sw.laps.length} lap${sw.laps.length > 1 ? "s" : ""}`
-              : "Stopwatch run",
+          note: sw.laps.length > 0 ? `${sw.laps.length} lap${sw.laps.length > 1 ? "s" : ""}` : "Stopwatch run",
         });
       }
 
@@ -987,7 +940,6 @@
       this.sound.play("reset", this.settings.sound);
       this.vibrate(30);
       this.afterStateChange();
-      this.renderLaps();
 
       clearTimeout(this.undoTimeout);
       this.toast("Stopwatch reset", {
@@ -1014,11 +966,13 @@
       if (snap.loggedId) {
         this.history = this.history.filter((item) => item.id !== snap.loggedId);
         safeStorageSet(STORAGE_KEYS.history, this.history);
-        this.renderHistory();
       }
 
-      this.afterStateChange();
-      this.renderLaps();
+      if (this.mode !== "stopwatch") {
+        this.setMode("stopwatch");
+      } else {
+        this.afterStateChange();
+      }
       this.toast("Stopwatch restored");
     }
 
@@ -1036,13 +990,12 @@
         this.vibrate(25);
         this.announce(`${kind === "pomodoro" ? "Pomodoro" : "Timer"} paused`);
       } else {
-        // If already finished or zero, restart from full duration
         if (bucket.finished || bucket.remainingMs <= 0) {
           bucket.remainingMs = bucket.durationMs;
           bucket.finished = false;
         }
         if (bucket.remainingMs <= 0) {
-          this.toast("Set a duration greater than 0 seconds.");
+          this.toast("Set a duration of at least 1 second.");
           return;
         }
         bucket.running = true;
@@ -1057,7 +1010,7 @@
     }
 
     setTimerPreset(seconds) {
-      const ms = clamp(seconds, 1, 359999) * 1000;
+      const ms = clamp(seconds, 1, MAX_TIMER_SEC) * 1000;
       const t = this.state.timer;
       t.running = false;
       t.finished = false;
@@ -1069,21 +1022,39 @@
     }
 
     extendTimer(addMs) {
+      if (this.isEditingTimer) {
+        this.commitTimerEditor(true);
+      }
       const t = this.state.timer;
+      const now = Date.now();
+      const currentRem = t.finished ? 0 : this.getCountdownRemainingMs(t, now);
+
+      if (currentRem >= MAX_TIMER_MS) {
+        this.toast("Maximum timer limit (99:59:59) reached.");
+        this.renderControls();
+        return;
+      }
+
+      const added = Math.min(addMs, MAX_TIMER_MS - currentRem);
+      const nextRem = currentRem + added;
+
       if (t.finished) {
         t.finished = false;
-        t.remainingMs = addMs;
-        t.durationMs = addMs;
+        t.remainingMs = nextRem;
+        t.durationMs = nextRem;
       } else {
-        t.durationMs += addMs;
+        t.durationMs = Math.min(MAX_TIMER_MS, Math.max(t.durationMs + added, nextRem));
         if (t.running && t.endsAt) {
-          t.endsAt += addMs;
+          t.endsAt = now + nextRem;
         } else {
-          t.remainingMs += addMs;
+          t.remainingMs = nextRem;
         }
       }
+
       this.sound.play("lap", this.settings.sound);
-      this.toast("+1 minute added");
+      this.toast(
+        added < addMs ? "Capped at maximum (99:59:59)" : "+1 minute added"
+      );
       this.afterStateChange();
     }
 
@@ -1102,7 +1073,7 @@
     openTimerEditor() {
       const t = this.state.timer;
       if (t.running) this.toggleCountdown("timer");
-      const totalSec = Math.ceil(t.remainingMs / 1000);
+      const totalSec = clamp(Math.ceil(t.remainingMs / 1000), 0, MAX_TIMER_SEC);
       const h = Math.floor(totalSec / 3600);
       const m = Math.floor((totalSec % 3600) / 60);
       const s = totalSec % 60;
@@ -1119,20 +1090,25 @@
     }
 
     commitTimerEditor(apply = true) {
-      if (!this.isEditingTimer) return;
+      if (!this.isEditingTimer) return true;
+      let valid = true;
       if (apply) {
         const h = clamp(parseInt(this.dom.timerHours?.value, 10) || 0, 0, 99);
         const m = clamp(parseInt(this.dom.timerMinutes?.value, 10) || 0, 0, 59);
         const s = clamp(parseInt(this.dom.timerSeconds?.value, 10) || 0, 0, 59);
-        const totalMs = (h * 3600 + m * 60 + s) * 1000;
+        const totalMs = Math.min(MAX_TIMER_MS, (h * 3600 + m * 60 + s) * 1000);
         if (totalMs > 0) {
           this.state.timer.durationMs = totalMs;
           this.state.timer.remainingMs = totalMs;
           this.state.timer.finished = false;
+        } else {
+          valid = false;
+          this.toast("Duration must be at least 1 second.");
         }
       }
       this.closeTimerEditor();
       this.afterStateChange();
+      return valid;
     }
 
     closeTimerEditor() {
@@ -1229,34 +1205,25 @@
           this.sendBrowserNotification("Pomodoro Complete", msg);
           this.announce(msg);
 
-          if (this.settings.autoAdvance) {
-            this.autoAdvanceTimer = setTimeout(() => {
-              this.setPomodoroPhase(nextPhase);
+          this.autoAdvanceTimer = setTimeout(() => {
+            this.setPomodoroPhase(nextPhase);
+            if (this.settings.autoAdvance) {
               this.toggleCountdown("pomodoro");
-            }, 1400);
-          } else {
-            this.autoAdvanceTimer = setTimeout(() => {
-              this.setPomodoroPhase(nextPhase);
-            }, 1000);
-          }
+            }
+          }, this.settings.autoAdvance ? 1400 : 1000);
         } else {
           const msg = "Break over — ready for the next focus block.";
           this.toast(msg);
           this.sendBrowserNotification("Break Complete", msg);
           this.announce(msg);
 
-          bucket.cycleIndex =
-            completedPhase === "long" ? 0 : (bucket.cycleIndex + 1) % 4;
-          if (this.settings.autoAdvance) {
-            this.autoAdvanceTimer = setTimeout(() => {
-              this.setPomodoroPhase("focus");
+          bucket.cycleIndex = completedPhase === "long" ? 0 : (bucket.cycleIndex + 1) % 4;
+          this.autoAdvanceTimer = setTimeout(() => {
+            this.setPomodoroPhase("focus");
+            if (this.settings.autoAdvance) {
               this.toggleCountdown("pomodoro");
-            }, 1400);
-          } else {
-            this.autoAdvanceTimer = setTimeout(() => {
-              this.setPomodoroPhase("focus");
-            }, 1000);
-          }
+            }
+          }, this.settings.autoAdvance ? 1400 : 1000);
         }
       }
 
@@ -1293,21 +1260,13 @@
         this.rafId = null;
       }
 
-      // Background watchdog keeps countdown completions accurate in hidden tabs
-      if (
-        (this.state.timer.running || this.state.pomodoro.running) &&
-        !this.bgIntervalId
-      ) {
+      if ((this.state.timer.running || this.state.pomodoro.running) && !this.bgIntervalId) {
         this.bgIntervalId = setInterval(() => {
           const now = Date.now();
           this.checkCompletions(now);
           if (document.hidden) this.updateDocumentTitle(now);
         }, 500);
-      } else if (
-        !this.state.timer.running &&
-        !this.state.pomodoro.running &&
-        this.bgIntervalId
-      ) {
+      } else if (!this.state.timer.running && !this.state.pomodoro.running && this.bgIntervalId) {
         clearInterval(this.bgIntervalId);
         this.bgIntervalId = null;
       }
@@ -1323,27 +1282,25 @@
     }
 
     // ----------------------------------------------------------------------
-    // UI RENDERERS
+    // UI RENDERERS (Controls render BEFORE Clock so PiP always reads fresh labels)
     // ----------------------------------------------------------------------
     renderAll() {
       const now = Date.now();
       this.renderModeTabs();
       this.renderContextBars();
+      this.renderControls(now);
       this.renderClock(now);
-      this.renderControls();
       this.renderLaps();
       this.renderHistory();
       this.updateDocumentTitle(now);
     }
 
     renderModeTabs() {
+      this.dom.root.setAttribute("data-mode", this.mode);
       this.dom.modeTabs.forEach((tab) => {
         const m = tab.dataset.mode;
         tab.setAttribute("aria-selected", String(m === this.mode));
-        tab.classList.toggle(
-          "is-active-timer",
-          Boolean(this.state[m]?.running),
-        );
+        tab.classList.toggle("is-active-timer", Boolean(this.state[m]?.running));
       });
     }
 
@@ -1360,20 +1317,13 @@
         const durSec = Math.round(this.state.timer.durationMs / 1000);
         let matchedPreset = false;
         this.dom.timerPresetBtns.forEach((btn) => {
-          const active =
-            !this.isEditingTimer && Number(btn.dataset.presetSec) === durSec;
+          const active = !this.isEditingTimer && Number(btn.dataset.presetSec) === durSec;
           btn.classList.toggle("is-active", active);
           if (active) matchedPreset = true;
         });
         if (this.dom.editTimerBtn) {
-          this.dom.editTimerBtn.classList.toggle(
-            "is-active",
-            this.isEditingTimer || !matchedPreset,
-          );
-          this.dom.editTimerBtn.setAttribute(
-            "aria-pressed",
-            String(this.isEditingTimer),
-          );
+          this.dom.editTimerBtn.classList.toggle("is-active", this.isEditingTimer || !matchedPreset);
+          this.dom.editTimerBtn.setAttribute("aria-pressed", String(this.isEditingTimer));
         }
       }
 
@@ -1384,20 +1334,60 @@
         });
         if (this.dom.pomoCycle) {
           const dots = Array.from(this.dom.pomoCycle.children);
+          const allDone = p.phase === "long";
           dots.forEach((dot, idx) => {
-            dot.classList.toggle("is-done", idx < p.cycleIndex);
-            dot.classList.toggle("is-current", idx === p.cycleIndex);
+            dot.classList.toggle("is-done", allDone || idx < p.cycleIndex);
+            dot.classList.toggle("is-current", !allDone && idx === p.cycleIndex);
           });
         }
       }
 
-      // Intention input vs Live split
       if (this.dom.intentionInput) {
         this.dom.intentionInput.hidden = isSw;
         if (!isSw && document.activeElement !== this.dom.intentionInput) {
           this.dom.intentionInput.value = this.state[this.mode].label || "";
         }
       }
+    }
+
+    renderControls(now = Date.now()) {
+      const pBtn = this.dom.primaryBtn;
+      const pLabel = this.dom.primaryBtnLabel;
+      const pIcon = this.dom.primaryBtnIcon;
+      const leftBtn = this.dom.secondaryLeftBtn;
+      const leftLabel = this.dom.secondaryLeftLabel;
+      const resetBtn = this.dom.resetBtn;
+
+      if (this.mode === "stopwatch") {
+        const sw = this.state.stopwatch;
+        const elapsed = this.getStopwatchElapsedMs(now);
+        pLabel.textContent = sw.running ? "Pause" : elapsed > 0 ? "Resume" : "Start";
+        pIcon.innerHTML = sw.running ? ICONS.pause : ICONS.play;
+        leftLabel.textContent = "Lap";
+        leftBtn.disabled = !sw.running && elapsed === 0;
+        resetBtn.disabled = !sw.running && elapsed === 0 && sw.laps.length === 0;
+      } else if (this.mode === "timer") {
+        const t = this.state.timer;
+        const rem = this.getCountdownRemainingMs(t, now);
+        const isFresh = !t.running && !t.finished && rem === t.durationMs;
+        pLabel.textContent = t.finished ? "Restart" : t.running ? "Pause" : isFresh ? "Start" : "Resume";
+        pIcon.innerHTML = t.finished ? ICONS.restart : t.running ? ICONS.pause : ICONS.play;
+        leftLabel.textContent = "+1m";
+        leftBtn.disabled = !t.finished && rem >= MAX_TIMER_MS;
+        resetBtn.disabled = isFresh;
+      } else {
+        const p = this.state.pomodoro;
+        const rem = this.getCountdownRemainingMs(p, now);
+        const isFresh = !p.running && !p.finished && rem === p.durationMs;
+        pLabel.textContent = p.finished ? "Restart" : p.running ? "Pause" : isFresh ? "Start" : "Resume";
+        pIcon.innerHTML = p.finished ? ICONS.restart : p.running ? ICONS.pause : ICONS.play;
+        leftLabel.textContent = "Skip";
+        leftBtn.disabled = false;
+        resetBtn.disabled = isFresh;
+      }
+
+      if (pBtn) pBtn.setAttribute("aria-label", pLabel.textContent);
+      this.syncPipControls();
     }
 
     renderClock(now) {
@@ -1411,7 +1401,6 @@
         const sw = this.state.stopwatch;
         displayMs = this.getStopwatchElapsedMs(now);
         showMs = this.settings.centiseconds;
-        // 60-second sweeping chronograph progress
         progressRatio = (displayMs % 60000) / 60000;
         if (sw.running) {
           visualState = "running";
@@ -1424,7 +1413,6 @@
           statusLabel = "Ready";
         }
 
-        // Live current lap split
         if (this.dom.liveSplit) {
           if (sw.laps.length > 0) {
             const lastTotal = sw.laps[sw.laps.length - 1].totalMs;
@@ -1439,11 +1427,19 @@
         }
       } else {
         const bucket = this.state[this.mode];
-        // Ceil remaining milliseconds to nearest second for crisp countdown feel
         const rawRem = this.getCountdownRemainingMs(bucket, now);
-        displayMs = bucket.running ? Math.ceil(rawRem / 1000) * 1000 : rawRem;
-        progressRatio =
-          bucket.durationMs > 0 ? clamp(rawRem / bucket.durationMs, 0, 1) : 0;
+        // Consistent ceiling rounding while >0 prevents 1-second jump on pause/resume
+        displayMs = rawRem > 0 ? Math.ceil(rawRem / 1000) * 1000 : 0;
+        progressRatio = bucket.durationMs > 0 ? clamp(rawRem / bucket.durationMs, 0, 1) : 0;
+
+        // Dynamically re-enable +1m as soon as timer drops below 99:59:59
+        if (this.mode === "timer" && this.dom.secondaryLeftBtn) {
+          const atMax = !bucket.finished && rawRem >= MAX_TIMER_MS;
+          if (this.dom.secondaryLeftBtn.disabled !== atMax) {
+            this.dom.secondaryLeftBtn.disabled = atMax;
+            this.syncPipControls();
+          }
+        }
 
         if (bucket.finished) {
           visualState = "finished";
@@ -1455,8 +1451,8 @@
               ? bucket.phase === "focus"
                 ? "Focusing"
                 : bucket.phase === "short"
-                  ? "Short Break"
-                  : "Long Break"
+                ? "Short Break"
+                : "Long Break"
               : "Counting Down";
         } else if (rawRem < bucket.durationMs && rawRem > 0) {
           visualState = "paused";
@@ -1474,21 +1470,15 @@
         if (this.dom.liveSplit) this.dom.liveSplit.hidden = true;
       }
 
-      // Root state attribute (controls status dot & dial marker visibility)
       this.dom.root.setAttribute("data-state", visualState);
-      if (
-        this.dom.statusText &&
-        this.dom.statusText.textContent !== statusLabel
-      ) {
+      if (this.dom.statusText && this.dom.statusText.textContent !== statusLabel) {
         this.dom.statusText.textContent = statusLabel;
       }
 
-      // Show editor vs digital readout in Timer mode
       const showEditor = this.mode === "timer" && this.isEditingTimer;
       if (this.dom.timerEditor) this.dom.timerEditor.hidden = !showEditor;
       if (this.dom.timeDisplay) this.dom.timeDisplay.hidden = showEditor;
 
-      // Update digits
       const parts = formatParts(displayMs, showMs);
       if (this.dom.timeMain && this.dom.timeMain.textContent !== parts.main) {
         this.dom.timeMain.textContent = parts.main;
@@ -1501,92 +1491,16 @@
       }
       this.dom.timeDisplay?.classList.toggle("has-hours", parts.hasHours);
 
-      // Update SVG Dial progress & marker (GPU-friendly)
       if (this.dom.dialProgress) {
         const offset = DIAL_CIRCUMFERENCE * (1 - progressRatio);
-        this.dom.dialProgress.setAttribute(
-          "stroke-dashoffset",
-          offset.toFixed(2),
-        );
+        this.dom.dialProgress.setAttribute("stroke-dashoffset", offset.toFixed(2));
       }
       if (this.dom.dialMarkerGroup) {
-        this.dom.dialMarkerGroup.style.setProperty(
-          "--dial-deg",
-          `${(progressRatio * 360).toFixed(2)}deg`,
-        );
+        this.dom.dialMarkerGroup.style.setProperty("--dial-deg", `${(progressRatio * 360).toFixed(2)}deg`);
       }
 
       this.updateDocumentTitle(now);
-      this.updatePipWindow(
-        parts.main,
-        showMs ? parts.ms : "",
-        statusLabel,
-        visualState,
-      );
-    }
-
-    renderControls() {
-      const pBtn = this.dom.primaryBtn;
-      const pLabel = this.dom.primaryBtnLabel;
-      const pIcon = this.dom.primaryBtnIcon;
-      const leftBtn = this.dom.secondaryLeftBtn;
-      const leftLabel = this.dom.secondaryLeftLabel;
-      const resetBtn = this.dom.resetBtn;
-
-      if (this.mode === "stopwatch") {
-        const sw = this.state.stopwatch;
-        const elapsed = this.getStopwatchElapsedMs();
-        pLabel.textContent = sw.running
-          ? "Pause"
-          : elapsed > 0
-            ? "Resume"
-            : "Start";
-        pIcon.innerHTML = sw.running ? ICONS.pause : ICONS.play;
-        leftLabel.textContent = "Lap";
-        leftBtn.disabled = !sw.running && elapsed === 0;
-        resetBtn.disabled =
-          !sw.running && elapsed === 0 && sw.laps.length === 0;
-      } else if (this.mode === "timer") {
-        const t = this.state.timer;
-        const isFresh =
-          !t.running && !t.finished && t.remainingMs === t.durationMs;
-        pLabel.textContent = t.finished
-          ? "Restart"
-          : t.running
-            ? "Pause"
-            : isFresh
-              ? "Start"
-              : "Resume";
-        pIcon.innerHTML = t.finished
-          ? ICONS.restart
-          : t.running
-            ? ICONS.pause
-            : ICONS.play;
-        leftLabel.textContent = "+1m";
-        leftBtn.disabled = false;
-        resetBtn.disabled = isFresh;
-      } else {
-        const p = this.state.pomodoro;
-        const isFresh =
-          !p.running && !p.finished && p.remainingMs === p.durationMs;
-        pLabel.textContent = p.finished
-          ? "Restart"
-          : p.running
-            ? "Pause"
-            : isFresh
-              ? "Start"
-              : "Resume";
-        pIcon.innerHTML = p.finished
-          ? ICONS.restart
-          : p.running
-            ? ICONS.pause
-            : ICONS.play;
-        leftLabel.textContent = "Skip";
-        leftBtn.disabled = false;
-        resetBtn.disabled = isFresh;
-      }
-
-      if (pBtn) pBtn.setAttribute("aria-label", pLabel.textContent);
+      this.updatePipWindow(parts.main, showMs ? parts.ms : "", statusLabel, visualState);
     }
 
     renderLaps() {
@@ -1602,38 +1516,22 @@
       const avgSplit = splits.reduce((a, b) => a + b, 0) / splits.length;
       const highlightExtremes = laps.length >= 2 && minSplit !== maxSplit;
 
-      if (this.dom.lapsCount)
-        this.dom.lapsCount.textContent = String(laps.length);
+      if (this.dom.lapsCount) this.dom.lapsCount.textContent = String(laps.length);
       if (this.dom.statBest) {
-        this.dom.statBest.textContent = formatParts(
-          minSplit,
-          this.settings.centiseconds,
-        ).full;
+        this.dom.statBest.textContent = formatParts(minSplit, this.settings.centiseconds).full;
       }
       if (this.dom.statAvg) {
-        this.dom.statAvg.textContent = formatParts(
-          avgSplit,
-          this.settings.centiseconds,
-        ).full;
+        this.dom.statAvg.textContent = formatParts(avgSplit, this.settings.centiseconds).full;
       }
       if (this.dom.statSlow) {
-        this.dom.statSlow.textContent = formatParts(
-          maxSplit,
-          this.settings.centiseconds,
-        ).full;
+        this.dom.statSlow.textContent = formatParts(maxSplit, this.settings.centiseconds).full;
       }
 
       const query = this.lapSearchQuery.trim().toLowerCase();
       const filtered = [...laps].reverse().filter((lap) => {
         if (!query) return true;
-        const splitStr = formatParts(
-          lap.splitMs,
-          this.settings.centiseconds,
-        ).full;
-        const totalStr = formatParts(
-          lap.totalMs,
-          this.settings.centiseconds,
-        ).full;
+        const splitStr = formatParts(lap.splitMs, this.settings.centiseconds).full;
+        const totalStr = formatParts(lap.totalMs, this.settings.centiseconds).full;
         return (
           String(lap.number).includes(query) ||
           `lap ${lap.number}`.includes(query) ||
@@ -1659,21 +1557,16 @@
         if (isSlowest) li.classList.add("is-slowest");
         li.dataset.lapId = lap.id;
 
-        // #
         const num = document.createElement("span");
         num.className = "lap-num";
         num.textContent = pad2(lap.number);
 
-        // Split + editable note
         const main = document.createElement("div");
         main.className = "lap-main";
 
         const splitEl = document.createElement("div");
         splitEl.className = "lap-split";
-        splitEl.textContent = formatParts(
-          lap.splitMs,
-          this.settings.centiseconds,
-        ).full;
+        splitEl.textContent = formatParts(lap.splitMs, this.settings.centiseconds).full;
 
         if (isFastest || isSlowest) {
           const badge = document.createElement("span");
@@ -1693,7 +1586,6 @@
 
         main.append(splitEl, noteInput);
 
-        // vs Avg delta
         const deltaEl = document.createElement("span");
         deltaEl.className = "lap-delta";
         if (laps.length >= 2) {
@@ -1704,15 +1596,10 @@
           deltaEl.textContent = "—";
         }
 
-        // Total time
         const totalEl = document.createElement("span");
         totalEl.className = "lap-total";
-        totalEl.textContent = formatParts(
-          lap.totalMs,
-          this.settings.centiseconds,
-        ).full;
+        totalEl.textContent = formatParts(lap.totalMs, this.settings.centiseconds).full;
 
-        // Copy button
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "lap-copy-btn";
@@ -1736,29 +1623,21 @@
         const ms =
           this.mode === "stopwatch"
             ? this.getStopwatchElapsedMs(now)
-            : Math.ceil(
-                this.getCountdownRemainingMs(this.state[this.mode], now) / 1000,
-              ) * 1000;
+            : Math.ceil(this.getCountdownRemainingMs(this.state[this.mode], now) / 1000) * 1000;
         const label =
           this.mode === "stopwatch"
             ? "Stopwatch"
             : this.mode === "timer"
-              ? "Timer"
-              : "Pomodoro";
+            ? "Timer"
+            : "Pomodoro";
         nextTitle = `${formatParts(ms, false).main} · ${label} — Cadence`;
       } else {
-        // Show another running mode in tab title if active mode is idle
-        const runningMode = ["pomodoro", "timer", "stopwatch"].find(
-          (m) => this.state[m].running,
-        );
+        const runningMode = ["pomodoro", "timer", "stopwatch"].find((m) => this.state[m].running);
         if (runningMode) {
           const ms =
             runningMode === "stopwatch"
               ? this.getStopwatchElapsedMs(now)
-              : Math.ceil(
-                  this.getCountdownRemainingMs(this.state[runningMode], now) /
-                    1000,
-                ) * 1000;
+              : Math.ceil(this.getCountdownRemainingMs(this.state[runningMode], now) / 1000) * 1000;
           nextTitle = `${formatParts(ms, false).main} — Cadence`;
         }
       }
@@ -1909,8 +1788,8 @@
 
       try {
         const pipWin = await window.documentPictureInPicture.requestWindow({
-          width: 280,
-          height: 158,
+          width: 292,
+          height: 164,
         });
         this.pipWindow = pipWin;
         this.dom.pipBtn?.classList.add("is-active");
@@ -1935,11 +1814,20 @@
             color: var(--fg);
           }
           .meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            opacity: 0.65;
+            opacity: 0.72;
+          }
+          .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--dot, #6b7280);
           }
           .time {
             font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -1961,17 +1849,35 @@
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            transition: background-color 140ms ease, opacity 140ms ease, transform 120ms ease;
+          }
+          button:not(:disabled):hover {
+            background: var(--surf-hover);
+          }
+          button:not(:disabled):active {
+            transform: scale(0.96);
+          }
+          button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
           }
           button.primary {
             background: var(--accent);
             color: var(--accent-contrast);
             border-color: transparent;
           }
+          button.primary:not(:disabled):hover {
+            background: var(--accent-hover);
+          }
         `;
         doc.head.appendChild(style);
 
         const meta = doc.createElement("div");
         meta.className = "meta";
+        const dot = doc.createElement("span");
+        dot.className = "dot";
+        const metaText = doc.createElement("span");
+        meta.append(dot, metaText);
 
         const timeWrap = doc.createElement("div");
         timeWrap.className = "time";
@@ -1988,15 +1894,14 @@
         btnPrimary.addEventListener("click", () => this.handlePrimaryAction());
 
         const btnSecond = doc.createElement("button");
-        btnSecond.addEventListener("click", () =>
-          this.handleSecondaryLeftAction(),
-        );
+        btnSecond.addEventListener("click", () => this.handleSecondaryLeftAction());
 
         row.append(btnPrimary, btnSecond);
         doc.body.append(meta, timeWrap, row);
 
-        this.pipEls = { meta, tMain, tMs, btnPrimary, btnSecond };
+        this.pipEls = { dot, metaText, tMain, tMs, btnPrimary, btnSecond };
         this.syncPipTheme();
+        this.renderControls();
         this.renderClock(Date.now());
 
         pipWin.addEventListener("pagehide", () => {
@@ -2016,26 +1921,37 @@
       s.setProperty("--bg", computed.getPropertyValue("--bg").trim());
       s.setProperty("--fg", computed.getPropertyValue("--text-primary").trim());
       s.setProperty("--surf", computed.getPropertyValue("--surface").trim());
-      s.setProperty(
-        "--border",
-        computed.getPropertyValue("--border-strong").trim(),
-      );
+      s.setProperty("--surf-hover", computed.getPropertyValue("--surface-hover").trim());
+      s.setProperty("--border", computed.getPropertyValue("--border-strong").trim());
       s.setProperty("--accent", this.settings.accent);
-      s.setProperty(
-        "--accent-contrast",
-        getContrastColor(this.settings.accent),
-      );
+      s.setProperty("--accent-hover", getHoverAccent(this.settings.accent));
+      s.setProperty("--accent-contrast", getContrastColor(this.settings.accent));
     }
 
-    updatePipWindow(main, ms, statusLabel) {
+    syncPipControls() {
       if (!this.pipEls || !this.pipWindow || this.pipWindow.closed) return;
-      const { meta, tMain, tMs, btnPrimary, btnSecond } = this.pipEls;
-      meta.textContent = `${this.mode} · ${statusLabel}`;
-      if (tMain.textContent !== main) tMain.textContent = main;
-      if (tMs.textContent !== ms) tMs.textContent = ms;
+      const { btnPrimary, btnSecond } = this.pipEls;
       btnPrimary.textContent = this.dom.primaryBtnLabel?.textContent || "Start";
       btnSecond.textContent = this.dom.secondaryLeftLabel?.textContent || "Lap";
       btnSecond.disabled = Boolean(this.dom.secondaryLeftBtn?.disabled);
+    }
+
+    updatePipWindow(main, ms, statusLabel, visualState) {
+      if (!this.pipEls || !this.pipWindow || this.pipWindow.closed) return;
+      const { dot, metaText, tMain, tMs } = this.pipEls;
+      metaText.textContent = `${this.mode} · ${statusLabel}`;
+      if (tMain.textContent !== main) tMain.textContent = main;
+      if (tMs.textContent !== ms) tMs.textContent = ms;
+      const dotColor =
+        visualState === "running"
+          ? this.settings.accent
+          : visualState === "paused"
+          ? "#f59e0b"
+          : visualState === "finished"
+          ? "#22c55e"
+          : "#6b7280";
+      dot.style.setProperty("--dot", dotColor);
+      this.syncPipControls();
     }
 
     // ----------------------------------------------------------------------
@@ -2064,7 +1980,7 @@
         const sw = saved.stopwatch;
         this.state.stopwatch = {
           running: Boolean(sw.running && sw.startedAt),
-          elapsedMs: Number(sw.elapsedMs) || 0,
+          elapsedMs: Math.max(0, Number(sw.elapsedMs) || 0),
           startedAt: sw.running && sw.startedAt ? Number(sw.startedAt) : null,
           laps: Array.isArray(sw.laps) ? sw.laps : [],
         };
@@ -2072,15 +1988,22 @@
 
       if (saved.timer) {
         const t = saved.timer;
-        const durationMs = Math.max(1000, Number(t.durationMs) || 300000);
+        const durationMs = clamp(Number(t.durationMs) || 300000, 1000, MAX_TIMER_MS);
         const running = Boolean(t.running && t.endsAt && t.endsAt > now);
+        const expiredWhileClosed = Boolean(t.running && t.endsAt && t.endsAt <= now);
+        const savedRem = Number.isFinite(Number(t.remainingMs))
+          ? clamp(Number(t.remainingMs), 0, MAX_TIMER_MS)
+          : durationMs;
+
         this.state.timer = {
           running,
-          finished: Boolean(t.running && t.endsAt && t.endsAt <= now),
+          finished: expiredWhileClosed || Boolean(t.finished && savedRem === 0),
           durationMs,
           remainingMs: running
-            ? t.endsAt - now
-            : Number(t.remainingMs) || durationMs,
+            ? Math.min(MAX_TIMER_MS, t.endsAt - now)
+            : expiredWhileClosed
+            ? 0
+            : savedRem,
           endsAt: running ? Number(t.endsAt) : null,
           label: typeof t.label === "string" ? t.label : "",
         };
@@ -2088,21 +2011,21 @@
 
       if (saved.pomodoro) {
         const p = saved.pomodoro;
-        const phase = ["focus", "short", "long"].includes(p.phase)
-          ? p.phase
-          : "focus";
-        const durationMs =
-          Number(p.durationMs) || this.getPomoPhaseDurationMs(phase);
+        const phase = ["focus", "short", "long"].includes(p.phase) ? p.phase : "focus";
+        const durationMs = Math.max(60000, Number(p.durationMs) || this.getPomoPhaseDurationMs(phase));
         const running = Boolean(p.running && p.endsAt && p.endsAt > now);
+        const expiredWhileClosed = Boolean(p.running && p.endsAt && p.endsAt <= now);
+        const savedRem = Number.isFinite(Number(p.remainingMs))
+          ? Math.max(0, Number(p.remainingMs))
+          : durationMs;
+
         this.state.pomodoro = {
           running,
-          finished: Boolean(p.running && p.endsAt && p.endsAt <= now),
+          finished: expiredWhileClosed || Boolean(p.finished && savedRem === 0),
           phase,
           cycleIndex: clamp(Number(p.cycleIndex) || 0, 0, 3),
           durationMs,
-          remainingMs: running
-            ? p.endsAt - now
-            : Number(p.remainingMs) || durationMs,
+          remainingMs: running ? p.endsAt - now : expiredWhileClosed ? 0 : savedRem,
           endsAt: running ? Number(p.endsAt) : null,
           label: typeof p.label === "string" ? p.label : "",
         };
@@ -2130,11 +2053,7 @@
     }
 
     sendBrowserNotification(title, body) {
-      if (
-        !document.hidden ||
-        !("Notification" in window) ||
-        Notification.permission !== "granted"
-      ) {
+      if (!document.hidden || !("Notification" in window) || Notification.permission !== "granted") {
         return;
       }
       try {
@@ -2154,12 +2073,8 @@
       });
     }
 
-    toast(
-      message,
-      { actionLabel = null, onAction = null, duration = 2600 } = {},
-    ) {
+    toast(message, { actionLabel = null, onAction = null, duration = 2600 } = {}) {
       if (!this.dom.toastRegion) return;
-      // Keep max 2 toasts on screen
       while (this.dom.toastRegion.children.length >= 2) {
         this.dom.toastRegion.firstElementChild.remove();
       }
@@ -2259,10 +2174,7 @@
               const worker = reg.installing;
               if (!worker) return;
               worker.addEventListener("statechange", () => {
-                if (
-                  worker.state === "installed" &&
-                  navigator.serviceWorker.controller
-                ) {
+                if (worker.state === "installed" && navigator.serviceWorker.controller) {
                   this.toast("New version of Cadence is ready.", {
                     actionLabel: "Reload",
                     duration: 8000,
@@ -2280,24 +2192,20 @@
     // EVENT BINDINGS
     // ----------------------------------------------------------------------
     bindEvents() {
-      // Brand home link
       this.dom.brandHome?.addEventListener("click", (e) => {
         e.preventDefault();
         this.setMode("stopwatch");
       });
 
-      // Hash routing
       window.addEventListener("hashchange", () => {
         this.syncModeFromHash();
         this.renderAll();
       });
 
-      // Mode Switcher
       this.dom.modeTabs.forEach((tab) => {
         tab.addEventListener("click", () => this.setMode(tab.dataset.mode));
       });
 
-      // Header utility buttons
       this.dom.viewToggleBtn?.addEventListener("click", () => {
         this.settings.view = this.settings.view === "dial" ? "minimal" : "dial";
         this.applySettings();
@@ -2305,12 +2213,8 @@
 
       this.dom.pipBtn?.addEventListener("click", () => this.togglePip());
 
-      this.dom.fullscreenBtn?.addEventListener("click", () =>
-        this.toggleFullscreen(),
-      );
-      document.addEventListener("fullscreenchange", () =>
-        this.syncFullscreenIcon(),
-      );
+      this.dom.fullscreenBtn?.addEventListener("click", () => this.toggleFullscreen());
+      document.addEventListener("fullscreenchange", () => this.syncFullscreenIcon());
 
       this.dom.historyBtn?.addEventListener("click", (e) => {
         this.renderHistory();
@@ -2321,7 +2225,6 @@
         this.overlays.open(this.dom.settingsDrawer, e.currentTarget);
       });
 
-      // Precision toggle pill (Stopwatch)
       this.dom.precisionToggle?.addEventListener("click", () => {
         this.settings.centiseconds = !this.settings.centiseconds;
         this.applySettings();
@@ -2329,7 +2232,6 @@
         this.renderLaps();
       });
 
-      // Timer presets & custom editor
       this.dom.timerPresetBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           this.setTimerPreset(Number(btn.dataset.presetSec));
@@ -2344,19 +2246,25 @@
         }
       });
 
-      // Click time readout directly in Timer mode to edit
       this.dom.timeDisplay?.addEventListener("click", () => {
         if (this.mode === "timer" && !this.state.timer.running) {
           this.openTimerEditor();
         }
       });
 
-      [
-        this.dom.timerHours,
-        this.dom.timerMinutes,
-        this.dom.timerSeconds,
-      ].forEach((input) => {
+      // Live sanitization & clamping for HH:MM:SS timer inputs
+      const timerFieldLimits = [
+        [this.dom.timerHours, 99],
+        [this.dom.timerMinutes, 59],
+        [this.dom.timerSeconds, 59],
+      ];
+
+      timerFieldLimits.forEach(([input, max]) => {
         input?.addEventListener("keydown", (e) => {
+          if (["e", "E", "+", "-", "."].includes(e.key)) {
+            e.preventDefault();
+            return;
+          }
           if (e.key === "Enter") {
             e.preventDefault();
             this.commitTimerEditor(true);
@@ -2365,21 +2273,33 @@
             this.commitTimerEditor(false);
           }
         });
+
+        input?.addEventListener("input", () => {
+          const digits = input.value.replace(/\D/g, "").slice(0, 2);
+          if (digits === "") {
+            input.value = "";
+            return;
+          }
+          const num = parseInt(digits, 10);
+          if (num > max) {
+            input.value = String(max);
+          } else {
+            input.value = digits;
+          }
+        });
+
         input?.addEventListener("blur", () => {
-          // Format padded value on blur
-          const max = input === this.dom.timerHours ? 99 : 59;
-          input.value = pad2(clamp(parseInt(input.value, 10) || 0, 0, max));
+          const num = clamp(parseInt(input.value, 10) || 0, 0, max);
+          input.value = pad2(num);
         });
       });
 
-      // Pomodoro phases
       this.dom.pomoPhaseBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           this.setPomodoroPhase(btn.dataset.pomoPhase);
         });
       });
 
-      // Focus intention label
       this.dom.intentionInput?.addEventListener("input", (e) => {
         if (this.mode === "timer" || this.mode === "pomodoro") {
           this.state[this.mode].label = e.target.value;
@@ -2387,16 +2307,9 @@
         }
       });
 
-      // Main 3 Controls
-      this.dom.primaryBtn?.addEventListener("click", () =>
-        this.handlePrimaryAction(),
-      );
-      this.dom.secondaryLeftBtn?.addEventListener("click", () =>
-        this.handleSecondaryLeftAction(),
-      );
-      this.dom.resetBtn?.addEventListener("click", () =>
-        this.handleResetAction(),
-      );
+      this.dom.primaryBtn?.addEventListener("click", () => this.handlePrimaryAction());
+      this.dom.secondaryLeftBtn?.addEventListener("click", () => this.handleSecondaryLeftAction());
+      this.dom.resetBtn?.addEventListener("click", () => this.handleResetAction());
 
       // Laps actions & event delegation
       this.dom.copyLapsBtn?.addEventListener("click", async () => {
@@ -2432,6 +2345,7 @@
         this.lapSearchQuery = "";
         if (this.dom.lapSearch) this.dom.lapSearch.value = "";
         if (this.dom.lapSearchClear) this.dom.lapSearchClear.hidden = true;
+        this.renderControls();
         this.renderLaps();
         this.renderClock(Date.now());
         this.persistState();
@@ -2459,25 +2373,19 @@
       this.dom.lapsList?.addEventListener("click", async (e) => {
         const btn = e.target.closest("[data-copy-lap-id]");
         if (!btn) return;
-        const lap = this.state.stopwatch.laps.find(
-          (l) => l.id === btn.dataset.copyLapId,
-        );
+        const lap = this.state.stopwatch.laps.find((l) => l.id === btn.dataset.copyLapId);
         if (!lap) return;
         const split = formatParts(lap.splitMs, this.settings.centiseconds).full;
         const total = formatParts(lap.totalMs, this.settings.centiseconds).full;
         const note = lap.note ? ` — ${lap.note}` : "";
-        const ok = await copyText(
-          `Lap ${pad2(lap.number)}: ${split} (Total: ${total})${note}`,
-        );
+        const ok = await copyText(`Lap ${pad2(lap.number)}: ${split} (Total: ${total})${note}`);
         this.toast(ok ? `Lap ${pad2(lap.number)} copied.` : "Copy failed.");
       });
 
       this.dom.lapsList?.addEventListener("input", (e) => {
         const input = e.target.closest("[data-lap-note-id]");
         if (!input) return;
-        const lap = this.state.stopwatch.laps.find(
-          (l) => l.id === input.dataset.lapNoteId,
-        );
+        const lap = this.state.stopwatch.laps.find((l) => l.id === input.dataset.lapNoteId);
         if (lap) {
           lap.note = input.value;
           this.persistState();
@@ -2497,9 +2405,7 @@
         if (file) this.handleWallpaperUpload(file);
       });
 
-      this.dom.clearWallpaperBtn?.addEventListener("click", () =>
-        this.clearWallpaper(true),
-      );
+      this.dom.clearWallpaperBtn?.addEventListener("click", () => this.clearWallpaper(true));
 
       this.dom.accentBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2522,11 +2428,7 @@
 
       const bindPomoNum = (el, key, min, max) => {
         el?.addEventListener("change", () => {
-          this.settings[key] = clamp(
-            parseInt(el.value, 10) || DEFAULT_SETTINGS[key],
-            min,
-            max,
-          );
+          this.settings[key] = clamp(parseInt(el.value, 10) || DEFAULT_SETTINGS[key], min, max);
           el.value = this.settings[key];
           this.applySettings();
           this.renderClock(Date.now());
@@ -2580,16 +2482,12 @@
       this.dom.historyList?.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-delete-history-id]");
         if (!btn) return;
-        this.history = this.history.filter(
-          (item) => item.id !== btn.dataset.deleteHistoryId,
-        );
+        this.history = this.history.filter((item) => item.id !== btn.dataset.deleteHistoryId);
         safeStorageSet(STORAGE_KEYS.history, this.history);
         this.renderHistory();
       });
 
-      this.dom.exportHistoryBtn?.addEventListener("click", () =>
-        this.exportHistoryCsv(),
-      );
+      this.dom.exportHistoryBtn?.addEventListener("click", () => this.exportHistoryCsv());
 
       this.dom.clearHistoryBtn?.addEventListener("click", () => {
         if (!this.history.length) {
@@ -2645,8 +2543,7 @@
       this.dom.socialBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           const url = this.dom.shareUrlInput?.value || SHARE_BASE_URL;
-          const text =
-            "Cadence — Minimal Stopwatch, Countdown Timer & Pomodoro:";
+          const text = "Cadence — Minimal Stopwatch, Countdown Timer & Pomodoro:";
           const platform = btn.dataset.platform;
           let target = "";
           if (platform === "twitter") {
@@ -2656,16 +2553,10 @@
           } else if (platform === "telegram") {
             target = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
           }
-          if (target)
-            window.open(
-              target,
-              "_blank",
-              "noopener,noreferrer,width=600,height=480",
-            );
+          if (target) window.open(target, "_blank", "noopener,noreferrer,width=600,height=480");
         });
       });
 
-      // Global Keyboard Shortcuts
       document.addEventListener("keydown", (e) => this.handleGlobalKeydown(e));
     }
 
@@ -2673,16 +2564,15 @@
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const tag = e.target?.tagName;
-      const isTyping =
-        tag === "INPUT" ||
-        tag === "TEXTAREA" ||
-        tag === "SELECT" ||
-        e.target?.isContentEditable;
+      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable;
       if (isTyping || this.overlays.isOpen()) return;
 
       switch (e.key) {
         case " ":
           e.preventDefault();
+          if (document.activeElement instanceof HTMLButtonElement) {
+            document.activeElement.blur();
+          }
           this.handlePrimaryAction();
           break;
         case "l":
@@ -2710,8 +2600,7 @@
         case "v":
         case "V":
           e.preventDefault();
-          this.settings.view =
-            this.settings.view === "dial" ? "minimal" : "dial";
+          this.settings.view = this.settings.view === "dial" ? "minimal" : "dial";
           this.applySettings();
           break;
         case "f":
@@ -2756,9 +2645,7 @@
     syncFullscreenIcon() {
       const isFull = Boolean(document.fullscreenElement);
       if (this.dom.fullscreenIcon) {
-        this.dom.fullscreenIcon.innerHTML = isFull
-          ? ICONS.compress
-          : ICONS.expand;
+        this.dom.fullscreenIcon.innerHTML = isFull ? ICONS.compress : ICONS.expand;
       }
       this.dom.fullscreenBtn?.classList.toggle("is-active", isFull);
     }
