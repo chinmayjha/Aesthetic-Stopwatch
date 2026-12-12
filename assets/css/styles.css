@@ -1,6 +1,6 @@
 /* ==========================================================================
    CADENCE — Precision Stopwatch, Countdown Timer & Pomodoro
-   Design System & Stylesheet (v2.0)
+   Design System & Stylesheet (v2.0.1)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -8,17 +8,14 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Typography */
-  --font-sans:
-    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
-  --font-mono:
-    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Default Accent: Signal Orange (Braun / Horology inspired) */
   --accent: #ff5500;
-  --accent-hover: #e64d00;
+  --accent-hover: #de4a00;
   --accent-soft: rgba(255, 85, 0, 0.14);
-  --accent-border: rgba(255, 85, 0, 0.35);
+  --accent-border: rgba(255, 85, 0, 0.36);
   --accent-contrast: #ffffff;
 
   /* Semantic Status Colors */
@@ -174,8 +171,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color var(--t-base) var(--ease-out),
+  transition: background-color var(--t-base) var(--ease-out),
     color var(--t-base) var(--ease-out);
 }
 
@@ -277,11 +273,7 @@ html[data-theme="atmosphere"] .bg-layer {
   opacity: 1;
   background-image:
     radial-gradient(60% 50% at 18% 12%, var(--accent-soft), transparent 70%),
-    radial-gradient(
-      55% 45% at 84% 86%,
-      rgba(99, 102, 241, 0.14),
-      transparent 72%
-    ),
+    radial-gradient(55% 45% at 84% 86%, rgba(99, 102, 241, 0.14), transparent 72%),
     linear-gradient(160deg, #0b1019 0%, #070a10 100%);
 }
 
@@ -300,22 +292,10 @@ html[data-theme="atmosphere"][data-wallpaper="true"] .bg-layer::after {
 }
 
 /* Selective, lightweight blur only when a wallpaper is active */
-html[data-theme="atmosphere"][data-wallpaper="true"]:not(
-    [data-reduced-effects="true"]
-  )
-  .mode-switcher,
-html[data-theme="atmosphere"][data-wallpaper="true"]:not(
-    [data-reduced-effects="true"]
-  )
-  .laps-panel,
-html[data-theme="atmosphere"][data-wallpaper="true"]:not(
-    [data-reduced-effects="true"]
-  )
-  .drawer,
-html[data-theme="atmosphere"][data-wallpaper="true"]:not(
-    [data-reduced-effects="true"]
-  )
-  .modal {
+html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="true"]) .mode-switcher,
+html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="true"]) .laps-panel,
+html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="true"]) .drawer,
+html[data-theme="atmosphere"][data-wallpaper="true"]:not([data-reduced-effects="true"]) .modal {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -339,14 +319,15 @@ html[data-theme="atmosphere"][data-wallpaper="true"]:not(
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   justify-self: start;
+  min-width: 0;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   padding: 0.35rem 0.5rem 0.35rem 0.25rem;
   border-radius: var(--radius-md);
   transition: opacity var(--t-fast) ease;
@@ -381,9 +362,8 @@ html[data-theme="atmosphere"][data-wallpaper="true"]:not(
   color: var(--accent);
   font-size: 0.75rem;
   font-weight: 600;
-  transition:
-    background-color var(--t-fast) ease,
-    transform var(--t-fast) ease;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .install-pill:hover {
@@ -414,9 +394,7 @@ html[data-theme="atmosphere"][data-wallpaper="true"]:not(
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition:
-    color var(--t-fast) ease,
-    background-color var(--t-fast) ease;
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
   white-space: nowrap;
 }
 
@@ -427,16 +405,12 @@ html[data-theme="atmosphere"][data-wallpaper="true"]:not(
 .mode-tab[aria-selected="true"] {
   background: var(--surface-elevated);
   color: var(--text-primary);
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.18),
-    inset 0 0 0 1px var(--border-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), inset 0 0 0 1px var(--border-strong);
 }
 
 html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   background: var(--bg);
-  box-shadow:
-    0 1px 2px rgba(18, 19, 22, 0.08),
-    inset 0 0 0 1px var(--border-strong);
+  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.08), inset 0 0 0 1px var(--border-strong);
 }
 
 .mode-tab-dot {
@@ -446,9 +420,7 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   background: var(--accent);
   opacity: 0;
   transform: scale(0.5);
-  transition:
-    opacity var(--t-fast) ease,
-    transform var(--t-fast) ease;
+  transition: opacity var(--t-fast) ease, transform var(--t-fast) ease;
 }
 
 .mode-tab.is-active-timer .mode-tab-dot {
@@ -475,8 +447,7 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition:
-    background-color var(--t-fast) ease,
+  transition: background-color var(--t-fast) ease,
     border-color var(--t-fast) ease,
     color var(--t-fast) ease,
     transform var(--t-fast) ease;
@@ -528,9 +499,7 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
     pointer-events: none;
     opacity: 0;
     box-shadow: var(--shadow-sm);
-    transition:
-      opacity var(--t-fast) ease,
-      transform var(--t-fast) ease;
+    transition: opacity var(--t-fast) ease, transform var(--t-fast) ease;
     z-index: 60;
   }
 
@@ -595,8 +564,7 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   color: var(--text-secondary);
   font-size: 0.8rem;
   font-weight: 600;
-  transition:
-    background-color var(--t-fast) ease,
+  transition: background-color var(--t-fast) ease,
     border-color var(--t-fast) ease,
     color var(--t-fast) ease,
     transform var(--t-fast) ease;
@@ -631,9 +599,7 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   height: 7px;
   border-radius: 50%;
   background: var(--border-strong);
-  transition:
-    background-color var(--t-base) ease,
-    transform var(--t-base) ease;
+  transition: background-color var(--t-base) ease, transform var(--t-base) ease;
 }
 
 .pomo-dot.is-done {
@@ -664,8 +630,7 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition:
-    width var(--t-slow) var(--ease-out),
+  transition: width var(--t-slow) var(--ease-out),
     height var(--t-slow) var(--ease-out);
 }
 
@@ -676,8 +641,7 @@ html[data-theme="paper"] .mode-tab[aria-selected="true"] {
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  transition:
-    opacity var(--t-base) var(--ease-out),
+  transition: opacity var(--t-base) var(--ease-out),
     transform var(--t-slow) var(--ease-out);
 }
 
@@ -783,13 +747,24 @@ html[data-state="finished"] .status-dot {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  transition:
-    font-size var(--t-base) var(--ease-out),
-    color var(--t-fast) ease;
+  padding: 0.08em 0.24em;
+  border-radius: var(--radius-md);
+  transition: font-size var(--t-base) var(--ease-out),
+    color var(--t-fast) ease,
+    background-color var(--t-fast) ease;
 }
 
 .time-display.has-hours {
-  font-size: clamp(2.15rem, 8.8vw, 3.1rem);
+  font-size: clamp(2.1rem, 8.6vw, 3.05rem);
+}
+
+/* Discoverable click-to-edit cue in idle/paused Timer mode */
+html[data-mode="timer"]:not([data-state="running"]) .time-display {
+  cursor: pointer;
+}
+
+html[data-mode="timer"]:not([data-state="running"]) .time-display:hover {
+  background-color: var(--surface);
 }
 
 .time-ms {
@@ -818,9 +793,7 @@ html[data-state="finished"] .time-display {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  transition:
-    color var(--t-fast) ease,
-    border-color var(--t-fast) ease;
+  transition: color var(--t-fast) ease, border-color var(--t-fast) ease;
 }
 
 .precision-toggle:hover {
@@ -844,12 +817,12 @@ html[data-state="finished"] .time-display {
 }
 
 .timer-input {
-  width: 3.6rem;
+  width: 3.5rem;
   padding: 0.35rem 0.2rem;
   text-align: center;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   font-weight: 600;
   background: var(--surface);
   border: 1px solid var(--border-strong);
@@ -857,9 +830,7 @@ html[data-state="finished"] .time-display {
   color: var(--text-primary);
   appearance: textfield;
   -moz-appearance: textfield;
-  transition:
-    border-color var(--t-fast) ease,
-    background-color var(--t-fast) ease;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
 }
 
 .timer-input::-webkit-inner-spin-button,
@@ -884,7 +855,7 @@ html[data-state="finished"] .time-display {
 
 .timer-sep {
   font-family: var(--font-mono);
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   font-weight: 600;
   color: var(--text-muted);
   margin-bottom: 1.1rem;
@@ -921,8 +892,7 @@ html[data-state="finished"] .time-display {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition:
-    background-color var(--t-fast) ease,
+  transition: background-color var(--t-fast) ease,
     border-color var(--t-fast) ease,
     color var(--t-fast) ease;
 }
@@ -995,10 +965,10 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.94rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition:
-    background-color var(--t-fast) ease,
+  transition: background-color var(--t-fast) ease,
     border-color var(--t-fast) ease,
     color var(--t-fast) ease,
+    box-shadow var(--t-fast) ease,
     transform var(--t-fast) ease;
   user-select: none;
   white-space: nowrap;
@@ -1010,25 +980,27 @@ html[data-view="minimal"] .intention-input {
 
 .btn-primary {
   min-width: 152px;
-  background: var(--accent);
+  background-color: var(--accent);
   color: var(--accent-contrast);
   border: 1px solid transparent;
   box-shadow: 0 6px 20px -6px var(--accent);
 }
 
 .btn-primary:not(:disabled):hover {
-  background: var(--accent-hover);
+  background-color: var(--accent-hover, var(--accent));
+  color: var(--accent-contrast);
+  box-shadow: 0 8px 24px -6px var(--accent);
 }
 
 .btn-secondary {
   min-width: 106px;
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
 }
 
 .btn-secondary:not(:disabled):hover {
-  background: var(--surface-hover);
+  background-color: var(--surface-hover);
   border-color: var(--text-muted);
 }
 
@@ -1039,15 +1011,16 @@ html[data-view="minimal"] .intention-input {
   color: var(--text-secondary);
   font-size: 0.84rem;
   font-weight: 600;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .btn-ghost:hover {
-  background: var(--surface-hover);
+  background-color: var(--surface-hover);
   color: var(--text-primary);
 }
 
 .btn-danger-ghost:hover {
-  background: var(--status-danger-soft);
+  background-color: var(--status-danger-soft);
   color: var(--status-danger);
 }
 
@@ -1062,8 +1035,7 @@ html[data-view="minimal"] .intention-input {
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition:
-    opacity var(--t-base) var(--ease-out),
+  transition: opacity var(--t-base) var(--ease-out),
     transform var(--t-base) var(--ease-out);
 }
 
@@ -1152,17 +1124,22 @@ html[data-view="minimal"] .intention-input {
   color: var(--status-slow);
 }
 
-/* Search Bar */
+/* Search Bar (True Vertically Centered Icons) */
 .laps-search-bar {
+  padding: 0.75rem 1.25rem 0.55rem;
+}
+
+.laps-search-wrap {
   position: relative;
-  padding: 0.75rem 1.25rem 0.5rem;
+  display: flex;
+  align-items: center;
 }
 
 .laps-search-icon {
   position: absolute;
-  left: 1.95rem;
+  left: 0.75rem;
   top: 50%;
-  transform: translateY(-38%);
+  transform: translateY(-50%);
   color: var(--text-muted);
   pointer-events: none;
 }
@@ -1170,15 +1147,13 @@ html[data-view="minimal"] .intention-input {
 .laps-search-input {
   width: 100%;
   height: 36px;
-  padding: 0 2.2rem 0 2.2rem;
+  padding: 0 2.2rem 0 2.25rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text-primary);
   font-size: 0.84rem;
-  transition:
-    border-color var(--t-fast) ease,
-    background-color var(--t-fast) ease;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
 }
 
 .laps-search-input::placeholder {
@@ -1193,9 +1168,9 @@ html[data-view="minimal"] .intention-input {
 
 .laps-search-clear {
   position: absolute;
-  right: 1.65rem;
+  right: 0.4rem;
   top: 50%;
-  transform: translateY(-38%);
+  transform: translateY(-50%);
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -1203,6 +1178,7 @@ html[data-view="minimal"] .intention-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
 }
 
 .laps-search-clear:hover {
@@ -1370,9 +1346,7 @@ html[data-view="minimal"] .intention-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition:
-    background-color var(--t-fast) ease,
-    color var(--t-fast) ease;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .lap-copy-btn:hover {
@@ -1411,9 +1385,7 @@ html[data-view="minimal"] .intention-input {
   cursor: pointer;
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-pill);
-  transition:
-    color var(--t-fast) ease,
-    background-color var(--t-fast) ease;
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
 }
 
 .focus-cue:hover {
@@ -1438,9 +1410,7 @@ html[data-view="minimal"] .intention-input {
   padding: 0.25rem 0.45rem;
   border-radius: 6px;
   color: var(--text-muted);
-  transition:
-    color var(--t-fast) ease,
-    background-color var(--t-fast) ease;
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
 }
 
 .footer-link:hover {
@@ -1497,17 +1467,14 @@ html[data-view="minimal"] .intention-input {
   flex-direction: column;
   transform: translateX(100%);
   visibility: hidden;
-  transition:
-    transform var(--t-slow) var(--ease-out),
+  transition: transform var(--t-slow) var(--ease-out),
     visibility 0s linear var(--t-slow);
 }
 
 .drawer.is-open {
   transform: translateX(0);
   visibility: visible;
-  transition:
-    transform var(--t-slow) var(--ease-out),
-    visibility 0s linear 0s;
+  transition: transform var(--t-slow) var(--ease-out), visibility 0s linear 0s;
 }
 
 .drawer-header,
@@ -1582,8 +1549,7 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition:
-    border-color var(--t-fast) ease,
+  transition: border-color var(--t-fast) ease,
     background-color var(--t-fast) ease,
     color var(--t-fast) ease;
 }
@@ -1607,15 +1573,9 @@ html[data-view="minimal"] .intention-input {
   flex-shrink: 0;
 }
 
-.theme-swatch--obsidian {
-  background: #14161b;
-}
-.theme-swatch--paper {
-  background: #f5f4f0;
-}
-.theme-swatch--oled {
-  background: #000000;
-}
+.theme-swatch--obsidian { background: #14161b; }
+.theme-swatch--paper { background: #f5f4f0; }
+.theme-swatch--oled { background: #000000; }
 .theme-swatch--atmosphere {
   background: linear-gradient(135deg, #1b2845 0%, #3b1d5e 100%);
 }
@@ -1642,9 +1602,7 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    border-color var(--t-fast) ease,
-    color var(--t-fast) ease;
+  transition: border-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .upload-btn:hover {
@@ -1666,9 +1624,7 @@ html[data-view="minimal"] .intention-input {
   border-radius: 50%;
   border: 2px solid transparent;
   background: var(--swatch-color);
-  transition:
-    transform var(--t-fast) ease,
-    box-shadow var(--t-fast) ease;
+  transition: transform var(--t-fast) ease, box-shadow var(--t-fast) ease;
 }
 
 .color-swatch:hover {
@@ -1676,9 +1632,7 @@ html[data-view="minimal"] .intention-input {
 }
 
 .color-swatch.is-active {
-  box-shadow:
-    0 0 0 2px var(--surface),
-    0 0 0 4px var(--swatch-color);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--swatch-color);
 }
 
 .color-custom-wrap {
@@ -1691,14 +1645,7 @@ html[data-view="minimal"] .intention-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: conic-gradient(
-    #ff5500,
-    #eab308,
-    #22c55e,
-    #3b82f6,
-    #a855f7,
-    #ff5500
-  );
+  background: conic-gradient(#ff5500, #eab308, #22c55e, #3b82f6, #a855f7, #ff5500);
 }
 
 .color-custom-input {
@@ -1727,9 +1674,7 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition:
-    background-color var(--t-fast) ease,
-    color var(--t-fast) ease;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .segment-btn.is-active {
@@ -1957,8 +1902,7 @@ html[data-view="minimal"] .intention-input {
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -48%) scale(0.97);
-  transition:
-    opacity var(--t-base) var(--ease-out),
+  transition: opacity var(--t-base) var(--ease-out),
     transform var(--t-base) var(--ease-out),
     visibility 0s linear var(--t-base);
 }
@@ -1967,8 +1911,7 @@ html[data-view="minimal"] .intention-input {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, -50%) scale(1);
-  transition:
-    opacity var(--t-base) var(--ease-out),
+  transition: opacity var(--t-base) var(--ease-out),
     transform var(--t-base) var(--ease-out),
     visibility 0s linear 0s;
 }
@@ -2029,15 +1972,17 @@ html[data-view="minimal"] .intention-input {
   height: 34px;
   padding: 0 0.9rem;
   border-radius: 8px;
-  background: var(--accent);
+  background-color: var(--accent);
   color: var(--accent-contrast);
   font-size: 0.8rem;
   font-weight: 600;
   flex-shrink: 0;
+  transition: background-color var(--t-fast) ease;
 }
 
 .share-copy-btn:hover {
-  background: var(--accent-hover);
+  background-color: var(--accent-hover, var(--accent));
+  color: var(--accent-contrast);
 }
 
 .social-grid {
@@ -2058,8 +2003,7 @@ html[data-view="minimal"] .intention-input {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition:
-    border-color var(--t-fast) ease,
+  transition: border-color var(--t-fast) ease,
     background-color var(--t-fast) ease,
     color var(--t-fast) ease;
 }
@@ -2121,9 +2065,7 @@ html[data-view="minimal"] .intention-input {
   background: var(--bg-subtle);
   font-size: 0.85rem;
   font-weight: 600;
-  transition:
-    border-color var(--t-fast) ease,
-    background-color var(--t-fast) ease;
+  transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease;
 }
 
 .about-link:hover {
@@ -2177,8 +2119,7 @@ html[data-view="minimal"] .intention-input {
   font-weight: 500;
   opacity: 0;
   transform: translateY(10px);
-  transition:
-    opacity var(--t-fast) var(--ease-out),
+  transition: opacity var(--t-fast) var(--ease-out),
     transform var(--t-fast) var(--ease-out);
 }
 
@@ -2194,9 +2135,7 @@ html[data-view="minimal"] .intention-input {
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
-  transition:
-    background-color var(--t-fast) ease,
-    color var(--t-fast) ease;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .toast-action:hover {
@@ -2339,8 +2278,43 @@ html[data-view="minimal"] .intention-input {
   }
 }
 
-/* Coarse touch devices: guarantee 44px minimum hit areas */
-@media (hover: none) and (pointer: coarse) {
+/* Compact small phones (320px - 380px) */
+@media (max-width: 380px) {
+  .app-header {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .header-actions {
+    gap: 0.15rem;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .install-pill span {
+    display: none;
+  }
+
+  .install-pill {
+    padding: 0.35rem 0.45rem;
+  }
+
+  .timer-input {
+    width: 2.9rem;
+    font-size: 1.35rem;
+  }
+
+  .timer-sep {
+    font-size: 1.25rem;
+  }
+}
+
+/* Coarse touch devices: guarantee 42px minimum hit areas */
+@media (hover: none) and (pointer: coarse) and (min-width: 381px) {
   .icon-btn {
     width: 42px;
     height: 42px;
